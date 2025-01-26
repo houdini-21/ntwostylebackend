@@ -5,7 +5,7 @@ namespace API.Controllers
 {
     [ApiController]
     [Route("api/admin/[controller]")]
-    public class BaseAbastecimientoController : ControllerBase
+    public class BaseAdminController : ControllerBase
     {
     }
 }

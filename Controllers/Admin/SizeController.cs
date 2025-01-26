@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace API.Controllers.Abastecimiento
 {
-    public class SizeController : BaseAbastecimientoController
+    public class SizeController : BaseAdminController
     {
         private readonly IServiceData _serviceData;
         public string SPName;
