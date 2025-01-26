@@ -15,7 +15,7 @@ namespace APIProcedimientos.Controllers.Admin
         public RolController(IServiceData serviceData)
         {
             _serviceData = serviceData;
-            SPName = "SP_Catalogo";
+            SPName = "SP_Role";
             TypeSP = "SPservices";
         }
 
@@ -80,6 +80,31 @@ namespace APIProcedimientos.Controllers.Admin
             else
             {
                 return Ok(result);
+            }
+        }
+
+        [HttpGet("permiso")]
+        public async Task<IActionResult> GetID()
+        {
+            Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
+            String Root = Directory.GetCurrentDirectory();
+            string jsonFilePath = Root + "/permisos.json";
+
+            if (!Path.Exists(jsonFilePath))
+            {
+                return NoContent();
+            }
+
+            StreamReader sr = new StreamReader(jsonFilePath);
+
+            String contentRole = sr.ReadToEnd();
+            if (contentRole == "false")
+            {
+                return Unauthorized();
+            }
+            else
+            {
+                return Ok(contentRole);
             }
         }
     }

@@ -1,0 +1,192 @@
+[
+  {
+    "nombre": "Rol",
+    "descripcion": "Listar roles",
+    "codigo": "rol.list",
+    "modulo": "rol",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Rol",
+    "descripcion": "Crear rol",
+    "codigo": "rol.create",
+    "modulo": "rol",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Rol",
+    "descripcion": "Editar rol",
+    "codigo": "rol.edit",
+    "modulo": "rol",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": [
+      "rol.get"
+    ]
+  },
+  {
+    "nombre": "Marca",
+    "descripcion": "Eliminar rol",
+    "codigo": "rol.delete",
+    "modulo": "rol",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Marca",
+    "descripcion": "Listar marca",
+    "codigo": "brand.list",
+    "modulo": "marca",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Marca",
+    "descripcion": "Crear marca",
+    "codigo": "brand.create",
+    "modulo": "marca",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Marca",
+    "descripcion": "Editar marca",
+    "codigo": "brand.edit",
+    "modulo": "marca",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": [
+      "brand.get"
+    ]
+  },
+  {
+    "nombre": "Marca",
+    "descripcion": "Eliminar rol",
+    "codigo": "brand.delete",
+    "modulo": "marca",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Tipo cliente",
+    "descripcion": "Listar tipo cliente",
+    "codigo": "clientType.list",
+    "modulo": "tipoCliente",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Tipo cliente",
+    "descripcion": "Crear tipo cliente",
+    "codigo": "clientType.create",
+    "modulo": "tipoCliente",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Tipo cliente",
+    "descripcion": "Editar tipo cliente",
+    "codigo": "tipoCliente.edit",
+    "modulo": "marca",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": [
+      "brand.get"
+    ]
+  },
+  {
+    "nombre": "Tipo cliente",
+    "descripcion": "Eliminar tipo cliente",
+    "codigo": "tipoCliente.delete",
+    "modulo": "marca",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Talla",
+    "descripcion": "Listar talla",
+    "codigo": "size.list",
+    "modulo": "size",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Talla",
+    "descripcion": "Crear talla",
+    "codigo": "size.create",
+    "modulo": "size",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Talla",
+    "descripcion": "Editar talla",
+    "codigo": "size.edit",
+    "modulo": "size",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": [
+      "size.get"
+    ]
+  },
+  {
+    "nombre": "Talla",
+    "descripcion": "Eliminar talla",
+    "codigo": "size.delete",
+    "modulo": "size",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Estado producto",
+    "descripcion": "Listar estado producto",
+    "codigo": "productStatus.list",
+    "modulo": "productStatus",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Estado producto",
+    "descripcion": "Crear estado producto",
+    "codigo": "productStatus.create",
+    "modulo": "productStatus",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Estado producto",
+    "descripcion": "Editar estado producto",
+    "codigo": "productStatus.edit",
+    "modulo": "productStatus",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": [
+      "productStatus.get"
+    ]
+  },
+  {
+    "nombre": "Estado producto",
+    "descripcion": "Eliminar estado producto",
+    "codigo": "productStatus.delete",
+    "modulo": "productStatus",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  }
+]

@@ -19,16 +19,30 @@ public class ServiceData : IServiceData
         _connection = new SqlConnection(_configuration.GetConnectionString("DefaultConnection"));
     }
 
-    public async Task<object> SPServices(object payload, string spName, string process, string extraParam, HttpContext context, string typeSP)
+    public async Task<object> SPServices(object payload = null, string spName = null, string process = null, string extraParam = null, HttpContext context = null, string typeSP = null)
     {
-        using (var command = new SqlCommand(spName, _connection))
+        using (var command = new SqlCommand(spName ?? "DefaultStoredProcedure", _connection))  // Usar un procedimiento predeterminado si spName es nulo
         {
             command.CommandType = CommandType.StoredProcedure;
 
-            // Agregar los parámetros necesarios
-            command.Parameters.AddWithValue("@data", JsonConvert.SerializeObject(payload));
-            command.Parameters.AddWithValue("@process", process);
-            command.Parameters.AddWithValue("@table", extraParam);
+            // Si el parámetro payload no es nulo, se agrega al comando
+            if (payload != null)
+            {
+                command.Parameters.AddWithValue("@data", JsonConvert.SerializeObject(payload));
+            }
+
+            // Si el parámetro process no es nulo, se agrega al comando
+            if (!string.IsNullOrEmpty(process))
+            {
+                command.Parameters.AddWithValue("@process", process);
+            }
+
+            // Si extraParam no es nulo, se agrega al comando
+            if (!string.IsNullOrEmpty(extraParam))
+            {
+                command.Parameters.AddWithValue("@table", extraParam);
+            }
+
 
             await _connection.OpenAsync();
 
@@ -50,5 +64,6 @@ public class ServiceData : IServiceData
             }
         }
     }
+
 
 }

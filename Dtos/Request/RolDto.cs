@@ -4,6 +4,8 @@
     {
         public string name { get; set; }
         public int status { get; set; }
+        public string modulo { get; set; }
+
     }
     public class RolUpdateDto : RolDto
     {

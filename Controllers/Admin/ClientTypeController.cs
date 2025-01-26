@@ -73,7 +73,7 @@ namespace APIProcedimientos.Controllers.Admin
             var itemParse = new ItemId();
             itemParse.id = id;
 
-            var result = await _serviceData.SPServices(itemParse, SPName, "brand.get", "CT_ClientType", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(itemParse, SPName, "clientType.get", "CT_ClientType", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
