@@ -1,6 +1,7 @@
 ﻿using API.Controllers;
 using APIProcedimientos.Dtos.Request;
 using APIProcedimientos.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,6 +19,7 @@ namespace APIProcedimientos.Controllers.Admin
             SPName = "SP_Catalogo";
             TypeSP = "SPservices";
         }
+        [Authorize]
 
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] ProductStatusDto payload)
@@ -28,6 +30,8 @@ namespace APIProcedimientos.Controllers.Admin
             else
                 return Ok(result);
         }
+        [Authorize]
+
         [HttpPost("update")]
         public async Task<IActionResult> Edit([FromBody] ProductStatusUpdateDto payload)
         {
@@ -37,6 +41,8 @@ namespace APIProcedimientos.Controllers.Admin
             else
                 return Ok(result);
         }
+        [Authorize]
+
         [HttpGet("list")]
         public async Task<IActionResult> GetAll([FromQuery] PaginaSearchDto payload)
         {
@@ -50,6 +56,8 @@ namespace APIProcedimientos.Controllers.Admin
                 return Ok(result);
             }
         }
+        [Authorize]
+
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -65,6 +73,7 @@ namespace APIProcedimientos.Controllers.Admin
                 return Ok(result);
             }
         }
+        [Authorize]
 
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(int id)

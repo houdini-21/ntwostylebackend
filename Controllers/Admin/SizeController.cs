@@ -21,7 +21,7 @@ namespace API.Controllers.Abastecimiento
             TypeSP = "SPservices";
         }
 
-        //[Authorize]
+        [Authorize]
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] SizeDto payload)
         {
@@ -31,7 +31,7 @@ namespace API.Controllers.Abastecimiento
             else
                 return Ok(result);
         }
-
+        [Authorize]
         [HttpPost("update")]
         public async Task<IActionResult> Edit([FromBody] SizeUpdateDto payload)
         {
@@ -41,6 +41,7 @@ namespace API.Controllers.Abastecimiento
             else
                 return Ok(result);
         }
+        [Authorize]
         [HttpGet("list")]
         public async Task<IActionResult> GetAll([FromQuery] PaginaSearchDto payload)
         {
@@ -54,6 +55,7 @@ namespace API.Controllers.Abastecimiento
                 return Ok(result);
             }
         }
+        [Authorize]
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -71,6 +73,7 @@ namespace API.Controllers.Abastecimiento
             }
 
         }
+        [Authorize]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetId(int id)
         {
