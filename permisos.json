@@ -4,7 +4,7 @@
     "descripcion": "Listar roles",
     "codigo": "rol.list",
     "modulo": "rol",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -13,7 +13,7 @@
     "descripcion": "Crear rol",
     "codigo": "rol.create",
     "modulo": "rol",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -22,7 +22,7 @@
     "descripcion": "Editar rol",
     "codigo": "rol.edit",
     "modulo": "rol",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": [
       "rol.get"
@@ -33,7 +33,7 @@
     "descripcion": "Eliminar rol",
     "codigo": "rol.delete",
     "modulo": "rol",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -42,7 +42,7 @@
     "descripcion": "Listar marca",
     "codigo": "brand.list",
     "modulo": "marca",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -51,7 +51,7 @@
     "descripcion": "Crear marca",
     "codigo": "brand.create",
     "modulo": "marca",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -60,7 +60,7 @@
     "descripcion": "Editar marca",
     "codigo": "brand.edit",
     "modulo": "marca",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": [
       "brand.get"
@@ -71,7 +71,7 @@
     "descripcion": "Eliminar rol",
     "codigo": "brand.delete",
     "modulo": "marca",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -80,7 +80,7 @@
     "descripcion": "Listar tipo cliente",
     "codigo": "clientType.list",
     "modulo": "tipoCliente",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -89,7 +89,7 @@
     "descripcion": "Crear tipo cliente",
     "codigo": "clientType.create",
     "modulo": "tipoCliente",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -98,7 +98,7 @@
     "descripcion": "Editar tipo cliente",
     "codigo": "tipoCliente.edit",
     "modulo": "marca",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": [
       "brand.get"
@@ -109,7 +109,7 @@
     "descripcion": "Eliminar tipo cliente",
     "codigo": "tipoCliente.delete",
     "modulo": "marca",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -118,7 +118,7 @@
     "descripcion": "Listar talla",
     "codigo": "size.list",
     "modulo": "size",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -127,7 +127,7 @@
     "descripcion": "Crear talla",
     "codigo": "size.create",
     "modulo": "size",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -136,7 +136,7 @@
     "descripcion": "Editar talla",
     "codigo": "size.edit",
     "modulo": "size",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": [
       "size.get"
@@ -147,7 +147,7 @@
     "descripcion": "Eliminar talla",
     "codigo": "size.delete",
     "modulo": "size",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -156,7 +156,7 @@
     "descripcion": "Listar estado producto",
     "codigo": "productStatus.list",
     "modulo": "productStatus",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -165,7 +165,7 @@
     "descripcion": "Crear estado producto",
     "codigo": "productStatus.create",
     "modulo": "productStatus",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   },
@@ -174,7 +174,7 @@
     "descripcion": "Editar estado producto",
     "codigo": "productStatus.edit",
     "modulo": "productStatus",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": [
       "productStatus.get"
@@ -185,7 +185,7 @@
     "descripcion": "Eliminar estado producto",
     "codigo": "productStatus.delete",
     "modulo": "productStatus",
-    "padre": "Administración",
+    "padre": "Administraciï¿½n",
     "estado": false,
     "permiso": []
   }
