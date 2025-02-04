@@ -23,14 +23,14 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] BrandDto payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "brand.create", "CT_Size", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "brand.create", "CT_Brand", HttpContext, TypeSP);
             if (result == null)
                 return Unauthorized();
             else
                 return Ok(result);
         }
-        [Authorize]
 
+        [Authorize]
         [HttpPost("update")]
         public async Task<IActionResult> Edit([FromBody] BrandUpdateDto payload)
         {
@@ -40,8 +40,8 @@ namespace APIProcedimientos.Controllers.Admin
             else
                 return Ok(result);
         }
-        [Authorize]
 
+        [Authorize]
         [HttpGet("list")]
         public async Task<IActionResult> GetAll([FromQuery] PaginaSearchDto payload)
         {
@@ -55,8 +55,8 @@ namespace APIProcedimientos.Controllers.Admin
                 return Ok(result);
             }
         }
-        [Authorize]
 
+        [Authorize]
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -74,8 +74,8 @@ namespace APIProcedimientos.Controllers.Admin
             }
 
         }
-        [Authorize]
 
+        [Authorize]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetId(int id)
         {

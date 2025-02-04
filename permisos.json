@@ -188,5 +188,81 @@
     "padre": "Administraci�n",
     "estado": false,
     "permiso": []
+  },
+  {
+    "nombre": "Tipo producto",
+    "descripcion": "Listar tipo producto",
+    "codigo": "productType.list",
+    "modulo": "productType",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Tipo producto",
+    "descripcion": "Crear tipo producto",
+    "codigo": "productType.create",
+    "modulo": "productType",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Tipo producto",
+    "descripcion": "Editar tipo producto",
+    "codigo": "productType.edit",
+    "modulo": "productType",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": [
+      "productType.get"
+    ]
+  },
+  {
+    "nombre": "Tipo producto",
+    "descripcion": "Eliminar tipo producto",
+    "codigo": "productType.delete",
+    "modulo": "productType",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Usuario",
+    "descripcion": "Listar usuario",
+    "codigo": "user.list",
+    "modulo": "user",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Usuario",
+    "descripcion": "Crear usuario",
+    "codigo": "user.create",
+    "modulo": "user",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Usuario",
+    "descripcion": "Editar usuario",
+    "codigo": "user.edit",
+    "modulo": "user",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": [
+      "user.get"
+    ]
+  },
+  {
+    "nombre": "Usuario",
+    "descripcion": "Eliminar usuario",
+    "codigo": "user.delete",
+    "modulo": "user",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": []
   }
 ]

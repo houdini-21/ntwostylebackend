@@ -1,0 +1,138 @@
+﻿using APIProcedimientos.Dtos.Request;
+using APIProcedimientos.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace APIProcedimientos.Controllers.Admin
+{
+    public class ProductController : BaseInventoryController
+    {
+        private readonly IServiceData _serviceData;
+        private string SPName;
+        private string TypeSP;
+
+        public ProductController(IServiceData serviceData)
+        {
+            _serviceData = serviceData;
+            SPName = "SP_Product";
+            TypeSP = "SPServices";
+        }
+        [Authorize]
+
+        [HttpPost("create")]
+        public async Task<IActionResult> Create([FromForm] ProductDto payload)
+        {
+            if(payload.image_path == null || Path.GetExtension(payload.image_path.FileName).ToLower() != ".jpg")
+            {
+                return Ok("{\"error\":1,\"message\":\"Adjunte archivos válidos con extensión .jpg.\",\"result\":null}");
+            }
+            string path = "uploads/products/";
+            string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), path);
+
+            if(!Directory.Exists(uploadsFolder))
+            {
+                Directory.CreateDirectory(uploadsFolder);
+            }
+
+            string uniqueFileName = Guid.NewGuid().ToString() + "_" + payload.image_path.FileName;
+            string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+            using (var fileStream = new FileStream(filePath, FileMode.Create))
+            {
+                await payload.image_path.CopyToAsync(fileStream);
+            }
+            payload.image_path = null;
+            payload.path = Path.Combine(path, uniqueFileName);
+
+            var result = await _serviceData.SPServices(payload, SPName, "product.create", "", HttpContext, TypeSP);
+            if (result == null)
+                return Unauthorized();
+            else
+                return Ok(result);
+        }
+        [Authorize]
+
+        [HttpPost("update")]
+        public async Task<IActionResult> Edit([FromForm] UpdateProductDto payload)
+        {
+            if((payload.image_path != null && Path.GetExtension(payload.image_path.FileName).ToLower() != ".jpg") || (payload.image_path != null && payload.image_path.Length == 0))
+            {
+                return Ok("{\"error\":1,\"message\":\"Adjunte archivos válidos con extensión .jpg.\",\"result\":null}");
+            }
+            string path = "uploads/products/";
+            string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), path);
+
+            if (!Directory.Exists(uploadsFolder))
+            {
+                Directory.CreateDirectory(uploadsFolder);
+            }
+
+            if(payload.path != null && payload.image_path.Length == 0)
+            {
+                string uniqueFileName = Guid.NewGuid().ToString() + "_" + payload.image_path.FileName;
+                string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    await payload.image_path.CopyToAsync(fileStream);
+                }
+
+                payload.image_path = null;
+                payload.path = Path.Combine(path, uniqueFileName);
+            }
+            var result = await _serviceData.SPServices(payload, SPName, "product.edit", "", HttpContext, TypeSP);
+            if (result == null)
+                return Unauthorized();
+            else
+                return Ok(result);
+        }
+        [Authorize]
+
+        [HttpGet("list")]
+        public async Task<IActionResult> GetAll([FromQuery] PaginaSearchDto payload)
+        {
+            var result = await _serviceData.SPServices(payload, SPName, "product.list", "", HttpContext, TypeSP);
+            if (result == null)
+            {
+                return Unauthorized();
+            }
+            else
+            {
+                return Ok(result);
+            }
+        }
+        [Authorize]
+
+        [HttpDelete("delete/{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var itemParse = new ItemId();
+            itemParse.id = id;
+            var result = await _serviceData.SPServices(itemParse, SPName, "product.delete", "", HttpContext, TypeSP);
+            if (result == null)
+            {
+                return Unauthorized();
+            }
+            else
+            {
+                return Ok(result);
+            }
+        }
+        [Authorize]
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> Get(int id)
+        {
+            var itemParse = new ItemId();
+            itemParse.id = id;
+            var result = await _serviceData.SPServices(itemParse, SPName, "product.get", "", HttpContext, TypeSP);
+            if (result == null)
+            {
+                return Unauthorized();
+            }
+            else
+            {
+                return Ok(result);
+            }
+        }
+    }
+}

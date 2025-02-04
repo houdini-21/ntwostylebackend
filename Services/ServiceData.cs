@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Newtonsoft.Json;
 using APIProcedimientos.Services;
 using System.Dynamic;
+using APIProcedimientos.Helpers;
 
 public class ServiceData : IServiceData
 {
@@ -21,37 +22,53 @@ public class ServiceData : IServiceData
 
     public async Task<object> SPServices(object payload = null, string spName = null, string process = null, string extraParam = null, HttpContext context = null, string typeSP = null)
     {
-        using (var command = new SqlCommand(spName ?? "DefaultStoredProcedure", _connection))  // Usar un procedimiento predeterminado si spName es nulo
+        string uid = JWTHelper.GetUidFromJwtToken(context);
+        if (uid == null)
+            return new { error = true, message = "Usuario no autenticado" };
+
+        using (var command = new SqlCommand("SP_admin", _connection)) // Siempre ejecuta SP_admin
         {
             command.CommandType = CommandType.StoredProcedure;
 
-            // Si el parámetro payload no es nulo, se agrega al comando
+            // Convertir el payload a JSON y pasarlo como parámetro
             if (payload != null)
             {
                 command.Parameters.AddWithValue("@data", JsonConvert.SerializeObject(payload));
             }
 
-            // Si el parámetro process no es nulo, se agrega al comando
+            // Pasar el proceso
             if (!string.IsNullOrEmpty(process))
             {
                 command.Parameters.AddWithValue("@process", process);
             }
 
-            // Si extraParam no es nulo, se agrega al comando
-            if (!string.IsNullOrEmpty(extraParam))
+            // Pasar el UID del usuario autenticado
+            command.Parameters.AddWithValue("@user_id", uid);
+
+            // Pasar el nombre del procedimiento (spName) como parámetro interno
+            if (!string.IsNullOrEmpty(spName))
             {
-                command.Parameters.AddWithValue("@table", extraParam);
+                command.Parameters.AddWithValue("@SPName", spName);
             }
 
+            // Pasar el nombre de la tabla
+            if (!string.IsNullOrEmpty(extraParam))
+            {
+                command.Parameters.AddWithValue("@Table", extraParam);
+            }
+
+            // Pasar el tipo de SP
+            if (!string.IsNullOrEmpty(typeSP))
+            {
+                command.Parameters.AddWithValue("@TypeSP", typeSP);
+            }
 
             await _connection.OpenAsync();
 
             try
             {
-                // Ejecutar y obtener el resultado como string (ya en formato JSON)
+                // Ejecutar y obtener el resultado en formato JSON
                 var result = await command.ExecuteScalarAsync();
-
-                // Devolver el resultado directamente sin deserializar
                 return result?.ToString();
             }
             catch (Exception ex)
@@ -64,6 +81,7 @@ public class ServiceData : IServiceData
             }
         }
     }
+
 
 
 }
