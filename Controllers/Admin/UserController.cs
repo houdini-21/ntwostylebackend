@@ -24,7 +24,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] UserDto payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "user.create", "", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "user.create", "CT_User", HttpContext, TypeSP);
             if (result == null)
                 return Unauthorized();
             else
@@ -34,7 +34,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpPost("update")]
         public async Task<IActionResult> Edit([FromBody] UpdateUserDto payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "user.edit", "", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "user.edit", "CT_User", HttpContext, TypeSP);
             if (result == null)
                 return Unauthorized();
             else
@@ -44,7 +44,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpGet("list")]
         public async Task<IActionResult> GetAll([FromQuery] UsuarioList payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "user.list", "", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "user.list", "CT_User", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
@@ -59,7 +59,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var result = await _serviceData.SPServices(new { id }, SPName, "user.delete", "", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(new { id }, SPName, "user.delete", "CT_User", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
@@ -73,7 +73,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(int id)
         {
-            var result = await _serviceData.SPServices(new { id }, SPName, "user.get", "", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(new { id }, SPName, "user.get", "CT_User", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();

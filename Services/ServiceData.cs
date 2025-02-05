@@ -8,6 +8,9 @@ using Newtonsoft.Json;
 using APIProcedimientos.Services;
 using System.Dynamic;
 using APIProcedimientos.Helpers;
+using System.Diagnostics;
+using System.Xml.Linq;
+using System;
 
 public class ServiceData : IServiceData
 {
@@ -18,6 +21,35 @@ public class ServiceData : IServiceData
     {
         _configuration = configuration;
         _connection = new SqlConnection(_configuration.GetConnectionString("DefaultConnection"));
+    }
+    public async Task<dynamic> SPServices(dynamic payload, String sp)
+    {
+
+        using (var command = new SqlCommand("SP_IniciarSesion", _connection)) // Siempre ejecuta SP_admin
+        {
+            command.CommandType = CommandType.StoredProcedure;
+
+            if (payload != null)
+            {
+                command.Parameters.AddWithValue("@data", JsonConvert.SerializeObject(payload));
+            }
+            await _connection.OpenAsync();
+
+            try
+            {
+                // Ejecutar y obtener el resultado en formato JSON
+                var result = await command.ExecuteScalarAsync();
+                return result?.ToString();
+            }
+            catch (Exception ex)
+            {
+                return new { error = true, message = "Error en la operación de base de datos", details = ex.Message };
+            }
+            finally
+            {
+                await _connection.CloseAsync();
+            }
+        }
     }
 
     public async Task<object> SPServices(object payload = null, string spName = null, string process = null, string extraParam = null, HttpContext context = null, string typeSP = null)

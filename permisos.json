@@ -264,5 +264,43 @@
     "padre": "Administraci�n",
     "estado": false,
     "permiso": []
+  },
+  {
+    "nombre": "Precio por tipo cliente",
+    "descripcion": "Listar precio por tipo cliente",
+    "codigo": "productprice.list",
+    "modulo": "precioTipoCliente",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Precio por tipo cliente",
+    "descripcion": "Crear precio por tipo cliente",
+    "codigo": "productprice.create",
+    "modulo": "precioTipoCliente",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Precio por tipo cliente",
+    "descripcion": "Editar precio por tipo cliente",
+    "codigo": "productprice.edit",
+    "modulo": "precioTipoCliente",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": [
+      "productprice.get"
+    ]
+  },
+  {
+    "nombre": "Precio por tipo cliente",
+    "descripcion": "Eliminar precio por tipo cliente",
+    "codigo": "productprice.delete",
+    "modulo": "precioTipoCliente",
+    "padre": "Administraci�n",
+    "estado": false,
+    "permiso": []
   }
 ]

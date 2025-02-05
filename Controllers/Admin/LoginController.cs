@@ -28,7 +28,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> Login([FromBody] LoginDto payload)
         {
-            var result = await _serviceData.SPServices(payload, "SP_IniciarSesion","","",HttpContext,"");
+            var result = await _serviceData.SPServices(payload, "SP_IniciarSesion");
             try
             {
                 var data = JsonConvert.DeserializeObject<dynamic>(result.ToString());
