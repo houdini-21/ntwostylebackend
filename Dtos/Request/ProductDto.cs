@@ -7,7 +7,6 @@
         public string description { get; set; }
         public string? path { get; set; }
         public IFormFile image_path { get; set; }
-        public int productStatus_id { get; set; }
         public int productType_id { get; set; }
         public int productMaterial_id { get; set; }
         public int brand_id { get; set; }

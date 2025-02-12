@@ -302,5 +302,119 @@
     "padre": "Administraci�n",
     "estado": false,
     "permiso": []
+  },
+  {
+    "nombre": "Movimiento de inventario",
+    "descripcion": "Listar movimientos de inventario",
+    "codigo": "inventorymovement.list",
+    "modulo": "inventorymovement",
+    "padre": "Inventario",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Movimiento de inventario",
+    "descripcion": "Crear movimientos de inventario",
+    "codigo": "inventorymovement.create",
+    "modulo": "inventorymovement",
+    "padre": "Inventario",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Movimiento de inventario",
+    "descripcion": "Editar movimientos de inventario",
+    "codigo": "inventorymovement.edit",
+    "modulo": "inventorymovement",
+    "padre": "Inventario",
+    "estado": false,
+    "permiso": [
+      "inventorymovement.get"
+    ]
+  },
+  {
+    "nombre": "Movimiento de inventario",
+    "descripcion": "Eliminar movimientos de inventario",
+    "codigo": "inventorymovement.delete",
+    "modulo": "inventorymovement",
+    "padre": "Inventario",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Colores",
+    "descripcion": "Listar colores",
+    "codigo": "color.list",
+    "modulo": "color",
+    "padre": "Administracion",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Colores",
+    "descripcion": "Crear colores",
+    "codigo": "color.create",
+    "modulo": "color",
+    "padre": "Administracion",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Colores",
+    "descripcion": "Editar colores",
+    "codigo": "color.edit",
+    "modulo": "color",
+    "padre": "Administracion",
+    "estado": false,
+    "permiso": [
+      "color.get"
+    ]
+  },
+  {
+    "nombre": "Colores",
+    "descripcion": "Eliminar colores",
+    "codigo": "color.delete",
+    "modulo": "color",
+    "padre": "Administracion",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Producto",
+    "descripcion": "Listar producto",
+    "codigo": "product.list",
+    "modulo": "color",
+    "padre": "Administracion",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Producto",
+    "descripcion": "Crear producto",
+    "codigo": "product.create",
+    "modulo": "product",
+    "padre": "Administracion",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Producto",
+    "descripcion": "Editar producto",
+    "codigo": "product.edit",
+    "modulo": "product",
+    "padre": "Administracion",
+    "estado": false,
+    "permiso": [
+      "product.get"
+    ]
+  },
+  {
+    "nombre": "Producto",
+    "descripcion": "Eliminar producto",
+    "codigo": "product.delete",
+    "modulo": "color",
+    "padre": "Administracion",
+    "estado": false,
+    "permiso": []
   }
 ]
