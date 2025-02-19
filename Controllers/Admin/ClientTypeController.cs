@@ -17,7 +17,7 @@ namespace APIProcedimientos.Controllers.Admin
         {
             _serviceData = serviceData;
             SPName = "SP_Catalogo";
-            TypeSP = "SPservices";
+            TypeSP = "SPcatalogo";
         }
         [Authorize]
 
@@ -33,7 +33,7 @@ namespace APIProcedimientos.Controllers.Admin
         [Authorize]
 
         [HttpPost("update")]
-        public async Task<IActionResult> Edit([FromBody] BrandUpdateDto payload)
+        public async Task<IActionResult> Edit([FromBody] ClientTypeUpdateDto payload)
         {
             var result = await _serviceData.SPServices(payload, SPName, "clientType.edit", "CT_ClientType", HttpContext, TypeSP);
             if (result == null)

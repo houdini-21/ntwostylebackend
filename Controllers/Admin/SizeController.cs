@@ -18,7 +18,7 @@ namespace API.Controllers.Abastecimiento
         {
             _serviceData = serviceData;
             SPName = "SP_Catalogo";
-            TypeSP = "SPservices";
+            TypeSP = "SPcatalogo";
         }
 
         [Authorize]

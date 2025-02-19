@@ -16,7 +16,7 @@ namespace APIProcedimientos.Controllers.Admin
         {
             _serviceData = serviceData;
             SPName = "SP_ProductPrice";
-            TypeSP = "SPservices";
+            TypeSP = "SPcatalogo";
         }
 
         [Authorize]
