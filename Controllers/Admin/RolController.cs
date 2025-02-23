@@ -20,7 +20,6 @@ namespace APIProcedimientos.Controllers.Admin
             TypeSP = "SPcatalogo";
         }
         [Authorize]
-
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] RolDto payload)
         {
