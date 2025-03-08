@@ -17,7 +17,7 @@ namespace APIProcedimientos.Controllers.Admin
         {
             _serviceData = serviceData;
             SPName = "SP_Role";
-            TypeSP = "SPcatalogo";
+            TypeSP = "SPservices";
         }
         [Authorize]
         [HttpPost("create")]

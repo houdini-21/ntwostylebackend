@@ -67,8 +67,18 @@ namespace APIProcedimientos.Controllers.Admin
                 Directory.CreateDirectory(uploadsFolder);
             }
 
-            if(payload.path != null && payload.image_path.Length == 0)
+            if(payload.path != null && payload.image_path.Length != 0)
             {
+                // Eliminar imagen antigua si existe
+                if (!string.IsNullOrEmpty(payload.path))
+                {
+                    string oldImagePath = Path.Combine(Directory.GetCurrentDirectory(), payload.path);
+                    if (System.IO.File.Exists(oldImagePath))
+                    {
+                        System.IO.File.Delete(oldImagePath);
+                    }
+                }
+
                 string uniqueFileName = Guid.NewGuid().ToString() + "_" + payload.image_path.FileName;
                 string filePath = Path.Combine(uploadsFolder, uniqueFileName);
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
