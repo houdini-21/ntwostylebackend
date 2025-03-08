@@ -7,5 +7,10 @@ namespace API.Controllers
     [Route("api/admin/[controller]")]
     public class BaseAdminController : ControllerBase
     {
+         [HttpGet("hello")]
+        public IActionResult GetHelloWorld()
+        {
+            return Ok("Hello, World!");
+        }
     }
 }

@@ -14,6 +14,7 @@ services:
     restart: always
     volumes:
       - sql_data:/var/opt/mssql
+      - ./sql-init/NTwoStyleDB.sql:/NTwoStyleDB.sql
 
   db-init:
     image: mcr.microsoft.com/mssql-tools
@@ -22,6 +23,14 @@ services:
       - sqlserver
     networks:
       - backend_network
+    volumes:
+      - ./sql-init/NTwoStyleDB.sql:/NTwoStyleDB.sql
+    entrypoint:
+      [
+        "/bin/bash",
+        "-c",
+        'sleep 20s && /opt/mssql-tools/bin/sqlcmd -S sqlserver -U sa -P ''YourStrong!Passw0rd'' -d master -Q ''IF NOT EXISTS (SELECT * FROM sys.databases WHERE name = "NTwoStyleDB") CREATE DATABASE NTwoStyleDB;'' && sleep 5s && /opt/mssql-tools/bin/sqlcmd -S sqlserver -U sa -P ''YourStrong!Passw0rd'' -d NTwoStyleDB -i /NTwoStyleDB.sql',
+      ]
 
   api:
     build:
