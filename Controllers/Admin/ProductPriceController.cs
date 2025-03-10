@@ -59,7 +59,10 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var result = await _serviceData.SPServices(new { id }, SPName, "productprice.delete", "CT_ProductPrice", HttpContext, TypeSP);
+            var itemParse = new ItemId();
+            itemParse.id = id;
+
+            var result = await _serviceData.SPServices(itemParse, SPName, "productprice.delete", "CT_ProductPrice", HttpContext, TypeSP);
             if (result == null)
                 return Unauthorized();
             else
@@ -70,7 +73,10 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(int id)
         {
-            var result = await _serviceData.SPServices(new { id }, SPName, "productprice.get", "CT_ProductPrice", HttpContext, TypeSP);
+            var itemParse = new ItemId();
+            itemParse.id = id;
+
+            var result = await _serviceData.SPServices(itemParse, SPName, "productprice.get", "CT_ProductPrice", HttpContext, TypeSP);
             if (result == null)
                 return Unauthorized();
             else
