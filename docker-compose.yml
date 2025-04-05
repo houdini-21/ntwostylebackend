@@ -38,7 +38,7 @@ services:
       dockerfile: Dockerfile
     container_name: api_procedimientos
     environment:
-      - DB_CONNECTION_STRING=Server=sqlserver,1433;Database=NTwoStyleDB;User ID=sa;Password=YourStrong!Passw0rd;Encrypt=False;
+      - DB_CONNECTION_STRING=Data Source=sqlserver,1433;Database=NTwoStyleDB;User ID=sa;Password=YourStrong!Passw0rd;Encrypt=False;
     ports:
       - "8080:80"
     depends_on:

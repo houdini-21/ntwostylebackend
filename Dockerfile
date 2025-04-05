@@ -5,7 +5,7 @@ EXPOSE 80
 EXPOSE 443
 
 # Configuración de la cadena de conexión a la base de datos
-ENV DB_CONNECTION_STRING="Server=sqlserver,1433;Database=NTwoStyleDB;User ID=sa;Password=YourStrong!Passw0rd;Encrypt=False;"
+ENV DB_CONNECTION_STRING="Data Source=localhost,1433;Initial Catalog=NTwoStyleDB;User ID=sa;Password=YourStrong!Passw0rd;Encrypt=False;"
 
 # Imagen para la compilación
 FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
