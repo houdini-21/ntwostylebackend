@@ -304,44 +304,6 @@
     "permiso": []
   },
   {
-    "nombre": "Precio por tipo cliente",
-    "descripcion": "Listar precio por tipo cliente",
-    "codigo": "productprice.list",
-    "modulo": "precioTipoCliente",
-    "padre": "Administración",
-    "estado": false,
-    "permiso": []
-  },
-  {
-    "nombre": "Precio por tipo cliente",
-    "descripcion": "Crear precio por tipo cliente",
-    "codigo": "productprice.create",
-    "modulo": "precioTipoCliente",
-    "padre": "Administración",
-    "estado": false,
-    "permiso": []
-  },
-  {
-    "nombre": "Precio por tipo cliente",
-    "descripcion": "Editar precio por tipo cliente",
-    "codigo": "productprice.edit",
-    "modulo": "precioTipoCliente",
-    "padre": "Administración",
-    "estado": false,
-    "permiso": [
-      "productprice.get"
-    ]
-  },
-  {
-    "nombre": "Precio por tipo cliente",
-    "descripcion": "Eliminar precio por tipo cliente",
-    "codigo": "productprice.delete",
-    "modulo": "precioTipoCliente",
-    "padre": "Administración",
-    "estado": false,
-    "permiso": []
-  },
-  {
     "nombre": "Movimiento de inventario",
     "descripcion": "Listar movimientos de inventario",
     "codigo": "inventorymovement.list",
@@ -369,15 +331,6 @@
     "permiso": [
       "inventorymovement.get"
     ]
-  },
-  {
-    "nombre": "Movimiento de inventario",
-    "descripcion": "Eliminar movimientos de inventario",
-    "codigo": "inventorymovement.delete",
-    "modulo": "inventorymovement",
-    "padre": "Inventario",
-    "estado": false,
-    "permiso": []
   },
   {
     "nombre": "Colores",
@@ -448,8 +401,8 @@
   },
   {
     "nombre": "Producto",
-    "descripcion": "Eliminar producto",
-    "codigo": "product.delete",
+    "descripcion": "Habilitar/Deshabilitar producto",
+    "codigo": "product.status",
     "modulo": "inventario",
     "padre": "Administracion",
     "estado": false,
@@ -528,6 +481,44 @@
     "codigo": "sale.delete",
     "modulo": "sale",
     "padre": "Inventario",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Precio por cantidad",
+    "descripcion": "Listar precio por cantidad",
+    "codigo": "pricingTiers.list",
+    "modulo": "sale",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Precio por cantidad",
+    "descripcion": "Crear precio por cantidad",
+    "codigo": "pricingTiers.create",
+    "modulo": "sale",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Precio por cantidad",
+    "descripcion": "Editar precio por cantidad",
+    "codigo": "pricingTiers.edit",
+    "modulo": "sale",
+    "padre": "Administración",
+    "estado": false,
+    "permiso": [
+      "pricingTiers.get"
+    ]
+  },
+  {
+    "nombre": "Precio por cantidad",
+    "descripcion": "Eliminar precio por cantidad",
+    "codigo": "pricingTiers.delete",
+    "modulo": "sale",
+    "padre": "Administración",
     "estado": false,
     "permiso": []
   }

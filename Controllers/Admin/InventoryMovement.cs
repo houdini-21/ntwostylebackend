@@ -53,19 +53,7 @@ namespace APIProcedimientos.Controllers.Admin
                 return Ok(result);
             }
         }
-        [Authorize]
-        [HttpDelete("delete/{id}")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var itemParse = new ItemId();
-            itemParse.id = id;
 
-            var result = await _serviceData.SPServices(itemParse, SPName, "inventorymovement.delete", "CT_InventoryMovement", HttpContext, TypeSP);
-            if (result == null)
-                return Unauthorized();
-            else
-                return Ok(result);
-        }
         [Authorize]
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(int id)
