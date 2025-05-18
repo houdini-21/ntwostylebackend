@@ -112,12 +112,12 @@ namespace APIProcedimientos.Controllers.Admin
         }
         [Authorize]
 
-        [HttpDelete("delete/{id}")]
+        [HttpDelete("changeStatus/{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             var itemParse = new ItemId();
             itemParse.id = id;
-            var result = await _serviceData.SPServices(itemParse, SPName, "product.delete", "Product", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(itemParse, SPName, "product.status", "Product", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
