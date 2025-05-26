@@ -3,7 +3,7 @@
     public class ProductTypeDto
     {
         public string? name { get; set; }
-        public string? status { get; set; }
+        public int? status { get; set; }
     }
 
     public class  UpdateProductType : ProductTypeDto
