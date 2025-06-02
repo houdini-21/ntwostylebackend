@@ -67,7 +67,7 @@ namespace APIProcedimientos.Controllers.Admin
                 Directory.CreateDirectory(uploadsFolder);
             }
 
-            if(payload.path != null && payload.image_path.Length != 0)
+            if (payload.image_path != null && payload.image_path.Length != 0)
             {
                 // Eliminar imagen antigua si existe
                 if (!string.IsNullOrEmpty(payload.path))
@@ -98,7 +98,7 @@ namespace APIProcedimientos.Controllers.Admin
         [Authorize]
 
         [HttpGet("list")]
-        public async Task<IActionResult> GetAll([FromQuery] PaginaSearchDto payload)
+        public async Task<IActionResult> GetAll([FromQuery] ProductoList payload)
         {
             var result = await _serviceData.SPServices(payload, SPName, "product.list", "Product", HttpContext, TypeSP);
             if (result == null)
@@ -112,12 +112,10 @@ namespace APIProcedimientos.Controllers.Admin
         }
         [Authorize]
 
-        [HttpDelete("changeStatus/{id}")]
-        public async Task<IActionResult> Delete(int id)
+        [HttpPost("changeStatus")]
+        public async Task<IActionResult> ChangeStatus([FromBody] ChangeStatus payload)
         {
-            var itemParse = new ItemId();
-            itemParse.id = id;
-            var result = await _serviceData.SPServices(itemParse, SPName, "product.status", "Product", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "product.status", "Product", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
