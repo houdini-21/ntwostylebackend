@@ -3,6 +3,7 @@ using APIProcedimientos.Migration;
 using APIProcedimientos.Migration.ModelsMigration;
 using APIProcedimientos.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,6 +36,13 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseCors("CorsPolicy");
+var uploadsPath = Path.Combine(Directory.GetCurrentDirectory(), "uploads");
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(uploadsPath),
+    RequestPath = "/uploads"
+});
 app.UseAuthorization();
 
 app.MapControllers();
