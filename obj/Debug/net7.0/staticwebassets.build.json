@@ -1,11 +1,12 @@
 {
   "Version": 1,
-  "Hash": "aOPGuAaU068KgsRSJlgmy5cKPt5MW8w1N3lvhAobDj8=",
+  "Hash": "AIRWC/vjORzQ0DCh2wvTt8/nUpLGNAm7mYIWzWDXoHU=",
   "Source": "APIProcedimientos",
   "BasePath": "_content/APIProcedimientos",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],
   "DiscoveryPatterns": [],
-  "Assets": []
+  "Assets": [],
+  "Endpoints": []
 }

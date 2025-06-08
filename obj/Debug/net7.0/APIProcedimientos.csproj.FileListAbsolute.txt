@@ -82,9 +82,13 @@
 /home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/staticwebassets.build.json
 /home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/staticwebassets.development.json
 /home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/scopedcss/bundle/APIProcedimientos.styles.css
-/home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/APIProcedimientos.csproj.CopyComplete
 /home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/APIProcedimientos.dll
 /home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/refint/APIProcedimientos.dll
 /home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/APIProcedimientos.pdb
 /home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/APIProcedimientos.genruntimeconfig.cache
 /home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/ref/APIProcedimientos.dll
+/home/houdini/basilisk/ntwostylebackend/bin/Debug/net7.0/APIProcedimientos.staticwebassets.endpoints.json
+/home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/APIProcedimientos.sourcelink.json
+/home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/staticwebassets.build.endpoints.json
+/home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/staticwebassets/msbuild.APIProcedimientos.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
+/home/houdini/basilisk/ntwostylebackend/obj/Debug/net7.0/APIProce.D7006A7A.Up2Date
