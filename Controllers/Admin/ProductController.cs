@@ -3,6 +3,9 @@ using APIProcedimientos.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using QuestPDF.Fluent;
+using System.Text.Json;
+
 
 namespace APIProcedimientos.Controllers.Admin
 {
@@ -142,5 +145,34 @@ namespace APIProcedimientos.Controllers.Admin
                 return Ok(result);
             }
         }
+
+        [Authorize]
+        [HttpGet("export-pdf")]
+        public async Task<IActionResult> ExportToPdf([FromQuery] ProductoList payload)
+        {
+            var result = await _serviceData.SPServices(payload, SPName, "product.list", "Product", HttpContext, TypeSP);
+
+            if (result == null)
+                return Unauthorized();
+
+            var json = result.ToString();
+
+            var wrapper = JsonSerializer.Deserialize<ProductListResultWrapper>(json, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
+
+            var productos = wrapper?.Result?.Result ?? new List<ProductoReport>();
+
+            string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "uploads", "products");
+
+            var documento = new ReporteInventarioPdf(productos, rutaBase);
+            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+            var pdfBytes = documento.GeneratePdf();
+
+            return File(pdfBytes, "application/pdf", "reporte_inventario.pdf");
+        }
+
+
     }
 }
