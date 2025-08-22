@@ -1,25 +1,31 @@
 {
   "format": 1,
   "restore": {
-    "/home/houdini/basilisk/ntwostylebackend/APIProcedimientos.csproj": {}
+    "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\APIProcedimientos.csproj": {}
   },
   "projects": {
-    "/home/houdini/basilisk/ntwostylebackend/APIProcedimientos.csproj": {
+    "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\APIProcedimientos.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/houdini/basilisk/ntwostylebackend/APIProcedimientos.csproj",
+        "projectUniqueName": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\APIProcedimientos.csproj",
         "projectName": "APIProcedimientos",
-        "projectPath": "/home/houdini/basilisk/ntwostylebackend/APIProcedimientos.csproj",
-        "packagesPath": "/home/houdini/.nuget/packages/",
-        "outputPath": "/home/houdini/basilisk/ntwostylebackend/obj/",
+        "projectPath": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\APIProcedimientos.csproj",
+        "packagesPath": "C:\\Users\\regis\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "/home/houdini/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\regis\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net7.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -38,7 +44,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.100"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net7.0": {
@@ -80,6 +86,10 @@
               "target": "Package",
               "version": "[13.0.3, )"
             },
+            "QuestPDF": {
+              "target": "Package",
+              "version": "[2025.7.0, )"
+            },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[6.5.0, )"
@@ -96,16 +106,6 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[7.0.20, 7.0.20]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Host.linux-x64",
-              "version": "[7.0.20, 7.0.20]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -114,7 +114,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.105/RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300\\RuntimeIdentifierGraph.json"
         }
       }
     }

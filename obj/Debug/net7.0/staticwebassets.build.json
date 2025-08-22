@@ -1,12 +1,1 @@
-{
-  "Version": 1,
-  "Hash": "AIRWC/vjORzQ0DCh2wvTt8/nUpLGNAm7mYIWzWDXoHU=",
-  "Source": "APIProcedimientos",
-  "BasePath": "_content/APIProcedimientos",
-  "Mode": "Default",
-  "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": [],
-  "Endpoints": []
-}
+{"Version":1,"Hash":"AIRWC/vjORzQ0DCh2wvTt8/nUpLGNAm7mYIWzWDXoHU=","Source":"APIProcedimientos","BasePath":"_content/APIProcedimientos","Mode":"Default","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}

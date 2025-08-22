@@ -1,0 +1,218 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:dockerfile||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\permisos.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:permisos.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\controllers\\admin\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:controllers\\admin\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\reports\\reporteinventariopdf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:reports\\reporteinventariopdf.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\dtos\\request\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:dtos\\request\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\controllers\\admin\\productstatuscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:controllers\\admin\\productstatuscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|c:\\users\\regis\\documents\\github\\ntwostyleapi\\controllers\\admin\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13A0669D-AA11-404D-8C9E-40C1A4F22969}|APIProcedimientos.csproj|solutionrelative:controllers\\admin\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAMwAgAAAB9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-08-22T01:21:01.374Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": ".gitignore",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\.gitignore",
+              "RelativeDocumentMoniker": ".gitignore",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\.gitignore",
+              "RelativeToolTip": ".gitignore",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABAAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-08-05T22:23:29.593Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "docker-compose.yml",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\docker-compose.yml",
+              "RelativeDocumentMoniker": "docker-compose.yml",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\docker-compose.yml",
+              "RelativeToolTip": "docker-compose.yml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAACkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003775|",
+              "WhenOpened": "2025-08-05T22:12:36.076Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Dockerfile",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Dockerfile",
+              "RelativeDocumentMoniker": "Dockerfile",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Dockerfile",
+              "RelativeToolTip": "Dockerfile",
+              "ViewState": "AgIAABMAAAAAAAAAAAAcwB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-08-05T20:33:40.128Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-26T00:02:01.166Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-02T00:02:04.364Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "permisos.json",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\permisos.json",
+              "RelativeDocumentMoniker": "permisos.json",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\permisos.json",
+              "RelativeToolTip": "permisos.json",
+              "ViewState": "AgIAAG8BAAAAAAAAAAAhwI8BAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-31T16:41:17.742Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Controllers\\Admin\\ProductController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Admin\\ProductController.cs",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Controllers\\Admin\\ProductController.cs",
+              "RelativeToolTip": "Controllers\\Admin\\ProductController.cs",
+              "ViewState": "AgIAAIQAAAAAAAAAAAAtwKoAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-31T14:21:48.527Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ProductStatusController.cs",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Controllers\\Admin\\ProductStatusController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Admin\\ProductStatusController.cs",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Controllers\\Admin\\ProductStatusController.cs",
+              "RelativeToolTip": "Controllers\\Admin\\ProductStatusController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABgAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-31T16:25:32.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Controllers\\Admin\\UserController.cs",
+              "RelativeDocumentMoniker": "Controllers\\Admin\\UserController.cs",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Controllers\\Admin\\UserController.cs",
+              "RelativeToolTip": "Controllers\\Admin\\UserController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T15:02:49.418Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ReporteInventarioPdf.cs",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Reports\\ReporteInventarioPdf.cs",
+              "RelativeDocumentMoniker": "Reports\\ReporteInventarioPdf.cs",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Reports\\ReporteInventarioPdf.cs",
+              "RelativeToolTip": "Reports\\ReporteInventarioPdf.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAgwC4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-04T18:27:01.258Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ProductDto.cs",
+              "DocumentMoniker": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Dtos\\Request\\ProductDto.cs",
+              "RelativeDocumentMoniker": "Dtos\\Request\\ProductDto.cs",
+              "ToolTip": "C:\\Users\\regis\\Documents\\GitHub\\NTwoStyleAPI\\Dtos\\Request\\ProductDto.cs",
+              "RelativeToolTip": "Dtos\\Request\\ProductDto.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAwwCAAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-31T14:21:50.664Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
