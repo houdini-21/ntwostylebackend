@@ -24,7 +24,7 @@ services:
     networks:
       - backend_network
     volumes:
-      - ./sql-init/NTwoStyleDB.sql:/NTwoStyleDB.sql
+      - ./sql-init/NTwoStyleDB.sql:/NTwoStyleDB.sqls
     entrypoint:
       [
         "/bin/bash",

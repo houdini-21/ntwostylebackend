@@ -24,7 +24,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] ClientDto payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "Client.create", "Client", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "client.create", "Client", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
@@ -38,7 +38,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpPost("update")]
         public async Task<IActionResult> Update([FromBody] ClientUpdateDto payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "Client.edit", "Client", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "client.edit", "Client", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
@@ -51,7 +51,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpGet("list")]
         public async Task<IActionResult> GetAll([FromQuery] PaginaSearchDto payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "Client.list", "Client", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "client.list", "Client", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
@@ -67,7 +67,7 @@ namespace APIProcedimientos.Controllers.Admin
             var itemParse = new ItemId();
             itemParse.id = id;
 
-            var result = await _serviceData.SPServices(itemParse, SPName, "Client.get", "Client", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(itemParse, SPName, "client.get", "Client", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
@@ -85,7 +85,7 @@ namespace APIProcedimientos.Controllers.Admin
             var itemParse = new ItemId();
             itemParse.id = id;
 
-            var result = await _serviceData.SPServices(itemParse,SPName,"Client.delete","Client",HttpContext,TypeSP);
+            var result = await _serviceData.SPServices(itemParse,SPName,"client.delete","Client",HttpContext,TypeSP);
             if (result == null)
             {
                 return Unauthorized();
