@@ -31,7 +31,7 @@ namespace APIProcedimientos.Controllers.Admin
         [Authorize]
 
         [HttpPost("update")]
-        public async Task<IActionResult> Edit([FromBody] SaleDto payload)
+        public async Task<IActionResult> Edit([FromBody] SaleDtoUpdate payload)
         {
             var result = await _serviceData.SPServices(payload, SPName, "sale.edit", "", HttpContext, TypeSP);
             if (result == null)

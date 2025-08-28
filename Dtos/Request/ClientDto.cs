@@ -15,6 +15,7 @@
         public string? referencePoint { get; set; }
         public string businessActivity { get; set; }
         public int clientType_id { get; set; }
+        public string? registrationNumber { get; set; }
 
     }
     public class ClientUpdateDto : ClientDto

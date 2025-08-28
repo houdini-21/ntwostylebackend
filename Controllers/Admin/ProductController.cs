@@ -1,4 +1,5 @@
 ﻿using APIProcedimientos.Dtos.Request;
+using APIProcedimientos.Reports;
 using APIProcedimientos.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -173,6 +174,34 @@ namespace APIProcedimientos.Controllers.Admin
             return File(pdfBytes, "application/pdf", "reporte_inventario.pdf");
         }
 
+        [Authorize]
+        [HttpGet("factura-pdf")]
+        public async Task<IActionResult> ExportFacturaPdf([FromQuery] FacturaList payload)
+        {
+            var result = await _serviceData.SPServices(payload, SPName, "factura.detalle", "Product", HttpContext, TypeSP);
+
+            if (result == null)
+                return Unauthorized();
+
+            var json = result.ToString();
+
+            var wrapper = JsonSerializer.Deserialize<FacturaWrapper>(json, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
+
+            var factura = wrapper?.Result?.Result?.FirstOrDefault();
+
+            if (factura == null)
+                return NotFound("Factura no encontrada");
+
+            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+
+            var documento = new FacturaPdf(factura);
+            var pdfBytes = documento.GeneratePdf();
+
+            return File(pdfBytes, "application/pdf", $"factura_{factura.venta_id}.pdf");
+        }
 
     }
 }
