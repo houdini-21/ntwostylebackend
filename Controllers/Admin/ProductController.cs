@@ -163,7 +163,7 @@ namespace APIProcedimientos.Controllers.Admin
                 PropertyNameCaseInsensitive = true
             });
 
-            var productos = wrapper?.Result?.Result ?? new List<ProductoReport>();
+            var productos = wrapper?.Result ?? new List<ProductoReport>();
 
             string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "uploads", "products");
 
@@ -176,21 +176,24 @@ namespace APIProcedimientos.Controllers.Admin
 
         [Authorize]
         [HttpGet("factura-pdf")]
-        public async Task<IActionResult> ExportFacturaPdf([FromQuery] FacturaList payload)
+        public async Task<IActionResult> ExportFacturaPdf(int id)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "factura.detalle", "Product", HttpContext, TypeSP);
+            var itemParse = new ItemId();
+            itemParse.id = id;
+
+            var result = await _serviceData.SPServices(itemParse, SPName, "factura.detalle", "Product", HttpContext, TypeSP);
 
             if (result == null)
                 return Unauthorized();
 
             var json = result.ToString();
 
-            var wrapper = JsonSerializer.Deserialize<FacturaWrapper>(json, new JsonSerializerOptions
+            var wrapper = JsonSerializer.Deserialize<facturaResponse>(json, new JsonSerializerOptions
             {
                 PropertyNameCaseInsensitive = true
             });
 
-            var factura = wrapper?.Result?.Result?.FirstOrDefault();
+            var factura = wrapper?.Result;
 
             if (factura == null)
                 return NotFound("Factura no encontrada");

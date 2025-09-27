@@ -22,6 +22,7 @@
     public class ProductoList
     {
         public int pagina { get; set; }
+        public int? reporte { get; set; }
         public string? search { get; set; }
         public int? productType_id { get; set; }
         public int? productMaterial_id { get; set; }
@@ -49,16 +50,8 @@
     {
         public int Error { get; set; }
         public string Message { get; set; }
-        public ProductListInnerResult Result { get; set; }
-    }
-
-    public class ProductListInnerResult
-    {
         public List<ProductoReport> Result { get; set; }
-        public int Rows { get; set; }
-        public int Paginas { get; set; }
     }
-
 
     public class ChangeStatus
     {

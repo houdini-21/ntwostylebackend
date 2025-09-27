@@ -41,7 +41,7 @@ namespace APIProcedimientos.Controllers.Admin
         }
         [Authorize]
         [HttpGet("list")]
-        public async Task<IActionResult> GetAll([FromQuery] PaginaSearchDto payload)
+        public async Task<IActionResult> GetAll([FromQuery] ListInventoryMovement payload)
         {
             var result = await _serviceData.SPServices(payload, SPName, "inventorymovement.list", "CT_InventoryMovement", HttpContext, TypeSP);
             if (result == null)
