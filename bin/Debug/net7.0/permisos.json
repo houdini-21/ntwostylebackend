@@ -409,6 +409,15 @@
     "permiso": []
   },
   {
+    "nombre": "Producto",
+    "descripcion": "Exportar Factura",
+    "codigo": "factura.detalle",
+    "modulo": "Venta",
+    "padre": "Administracion",
+    "estado": false,
+    "permiso": []
+  },
+  {
     "nombre": "Cliente",
     "descripcion": "Listar cliente",
     "codigo": "Client.list",
