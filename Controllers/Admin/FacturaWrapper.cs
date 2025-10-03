@@ -2,15 +2,11 @@
 
 namespace APIProcedimientos.Controllers.Admin
 {
-    public class FacturaWrapper
+    public class facturaResponse
     {
-        public FacturaResult Result { get; set; }
-    }
+        public FacturaDto Result { get; set; }
+        public int error { get; set; }
+        public string message { get; set; }
 
-    public class FacturaResult
-    {
-        public List<FacturaDto> Result { get; set; }
-        public int Rows { get; set; }
-        public int Paginas { get; set; }
     }
 }
