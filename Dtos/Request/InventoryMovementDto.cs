@@ -29,6 +29,7 @@
     {
         public int pagina { get; set; }
         public int? reporte { get; set; }
+        public string? search { get; set; }
         public int? movementType{ get; set; }
         public DateTime? startDate { get; set; }
         public DateTime? endDate { get; set; }
