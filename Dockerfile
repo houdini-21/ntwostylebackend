@@ -27,3 +27,14 @@ FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "APIProcedimientos.dll"]
+
+# Imagen final
+FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+
+# 👇 crea la carpeta que tu app espera
+RUN mkdir -p /app/uploads
+
+ENTRYPOINT ["dotnet", "APIProcedimientos.dll"]
+

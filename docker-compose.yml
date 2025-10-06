@@ -11,19 +11,18 @@ services:
     volumes:
       - sql_data:/var/opt/mssql
 
-  # Ejecuta el .sql como hace Beekeeper: contra localhost:1433
   db-init:
     image: mcr.microsoft.com/mssql-tools:latest
     container_name: db-init
-    # usa la red del host: dentro de este contenedor, "localhost:1433" es el puerto publicado del host
     network_mode: host
     depends_on:
       - sqlserver
     volumes:
       - ./sql-init/NTwoStyleDB.sql:/NTwoStyleDB.sql:ro
-    entrypoint:
-      ["/bin/sh","-c",
-       "i=0; \
+    entrypoint: [
+        "/bin/sh",
+        "-c",
+        "i=0; \
         until /opt/mssql-tools/bin/sqlcmd -S 127.0.0.1,1433 -U sa -P 'YourStrong!Passw0rd' -Q 'SELECT 1' >/dev/null 2>&1; do \
           i=$$((i+1)); echo \"Esperando SQL Server... ($$i)\"; sleep 3; \
         done; \
@@ -36,14 +35,14 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: api_procedimientos
+    network_mode: host
     environment:
-      - ASPNETCORE_URLS=http://+:80
-      - DB_CONNECTION_STRING=Data Source=sqlserver,1433;Database=NTwoStyleDB;User ID=sa;Password=YourStrong!Passw0rd;Encrypt=False;
-    ports:
-      - "8080:80"
+      - ASPNETCORE_URLS=http://127.0.0.1:8080
+      - DB_CONNECTION_STRING=Data Source=127.0.0.1,1433;Database=NTwoStyleDB;User ID=sa;Password=YourStrong!Passw0rd;Encrypt=False;
     depends_on:
       - sqlserver
       - db-init
 
 volumes:
   sql_data:
+
