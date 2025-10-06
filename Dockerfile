@@ -35,3 +35,4 @@ COPY --from=publish /app/publish .
 
 # 👇 crea la carpeta que tu app espera
 RUN mkdir -p /app/uploads
+ENTRYPOINT ["dotnet", "APIProcedimientos.dll"]
