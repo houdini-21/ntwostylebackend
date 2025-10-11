@@ -22,83 +22,123 @@ namespace APIProcedimientos.Controllers.Admin
             SPName = "SP_Product";
             TypeSP = "SPServices";
         }
-        [Authorize]
 
+        [Authorize]
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromForm] ProductDto payload)
         {
-            if(payload.image_path == null || Path.GetExtension(payload.image_path.FileName).ToLower() != ".jpg")
+            // Validar si no se envió archivo
+            if (payload.image_path == null)
             {
-                return Ok("{\"error\":1,\"message\":\"Adjunte archivos válidos con extensión .jpg.\",\"result\":null}");
-            }
-            string path = "uploads/products/";
-            string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), path);
-
-            if(!Directory.Exists(uploadsFolder))
-            {
-                Directory.CreateDirectory(uploadsFolder);
+                return Ok("{\"error\":1,\"message\":\"Debe adjuntar una imagen.\",\"result\":null}");
             }
 
-            string uniqueFileName = Guid.NewGuid().ToString() + "_" + payload.image_path.FileName;
-            string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+            // Extensiones permitidas
+            string[] extensionesPermitidas = { ".jpg", ".jpeg", ".png", ".webp", ".heic" };
+
+            // Obtener la extensión real en minúsculas
+            string extension = Path.GetExtension(payload.image_path.FileName).ToLowerInvariant();
+
+            if (!extensionesPermitidas.Contains(extension))
+            {
+                return Ok("{\"error\":1,\"message\":\"Formato no permitido. Solo se aceptan .jpg, .jpeg, .png, .webp o .heic.\",\"result\":null}");
+            }
+
+            // Definir la carpeta de uploads (fuera de bin)
+            string path = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "uploads", "products");
+            path = Path.GetFullPath(path);
+
+            if (!Directory.Exists(path))
+            {
+                Directory.CreateDirectory(path);
+            }
+
+            // Crear un nombre único
+            string uniqueFileName = $"{Guid.NewGuid()}_{payload.image_path.FileName}";
+            string filePath = Path.Combine(path, uniqueFileName);
+
+            // Guardar archivo
             using (var fileStream = new FileStream(filePath, FileMode.Create))
             {
                 await payload.image_path.CopyToAsync(fileStream);
             }
+
+            // Guardar la ruta relativa (para base de datos o PDF)
             payload.image_path = null;
-            payload.path = Path.Combine(path, uniqueFileName);
+            payload.path = Path.Combine("uploads", "products", uniqueFileName);
 
             var result = await _serviceData.SPServices(payload, SPName, "product.create", "Product", HttpContext, TypeSP);
             if (result == null)
                 return Unauthorized();
-            else
-                return Ok(result);
+
+            return Ok(result);
         }
+
         [Authorize]
 
         [HttpPost("update")]
         public async Task<IActionResult> Edit([FromForm] UpdateProductDto payload)
         {
-            if((payload.image_path != null && Path.GetExtension(payload.image_path.FileName).ToLower() != ".jpg") || (payload.image_path != null && payload.image_path.Length == 0))
-            {
-                return Ok("{\"error\":1,\"message\":\"Adjunte archivos válidos con extensión .jpg.\",\"result\":null}");
-            }
-            string path = "uploads/products/";
-            string uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), path);
+            // Extensiones permitidas
+            string[] extensionesPermitidas = { ".jpg", ".jpeg", ".png", ".webp", ".heic" };
 
-            if (!Directory.Exists(uploadsFolder))
+            // Verificar si se envió un archivo y validar su formato
+            if (payload.image_path != null && payload.image_path.Length > 0)
             {
-                Directory.CreateDirectory(uploadsFolder);
+                string extension = Path.GetExtension(payload.image_path.FileName).ToLowerInvariant();
+
+                if (!extensionesPermitidas.Contains(extension))
+                {
+                    return Ok("{\"error\":1,\"message\":\"Formato no permitido. Solo se aceptan .jpg, .jpeg, .png, .webp o .heic.\",\"result\":null}");
+                }
             }
 
-            if (payload.image_path != null && payload.image_path.Length != 0)
+            // Definir ruta de uploads fuera del bin
+            string path = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "uploads", "products");
+            path = Path.GetFullPath(path);
+
+            if (!Directory.Exists(path))
             {
-                // Eliminar imagen antigua si existe
+                Directory.CreateDirectory(path);
+            }
+
+            // Si se envió nueva imagen
+            if (payload.image_path != null && payload.image_path.Length > 0)
+            {
+                // Eliminar imagen anterior si existe
                 if (!string.IsNullOrEmpty(payload.path))
                 {
-                    string oldImagePath = Path.Combine(Directory.GetCurrentDirectory(), payload.path);
+                    string oldImagePath = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", payload.path);
+                    oldImagePath = Path.GetFullPath(oldImagePath);
+
                     if (System.IO.File.Exists(oldImagePath))
                     {
                         System.IO.File.Delete(oldImagePath);
                     }
                 }
 
-                string uniqueFileName = Guid.NewGuid().ToString() + "_" + payload.image_path.FileName;
-                string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+                // Guardar nueva imagen
+                string uniqueFileName = $"{Guid.NewGuid()}_{payload.image_path.FileName}";
+                string filePath = Path.Combine(path, uniqueFileName);
+
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {
                     await payload.image_path.CopyToAsync(fileStream);
                 }
 
+                // Actualizar ruta relativa
                 payload.image_path = null;
-                payload.path = Path.Combine(path, uniqueFileName);
+                payload.path = Path.Combine("uploads", "products", uniqueFileName);
             }
+
             var result = await _serviceData.SPServices(payload, SPName, "product.edit", "Product", HttpContext, TypeSP);
+
             if (result == null)
                 return Unauthorized();
-            else
-                return Ok(result);
+
+            return Ok(result);
         }
+
         [Authorize]
 
         [HttpGet("list")]
@@ -165,9 +205,38 @@ namespace APIProcedimientos.Controllers.Admin
 
             var productos = wrapper?.Result ?? new List<ProductoReport>();
 
-            string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "uploads", "products");
+            string rutaBase = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "uploads", "products");
+            rutaBase = Path.GetFullPath(rutaBase);
 
             var documento = new ReporteInventarioPdf(productos, rutaBase);
+            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+            var pdfBytes = documento.GeneratePdf();
+
+            return File(pdfBytes, "application/pdf", "reporte_inventario.pdf");
+        }
+
+        [Authorize]
+        [HttpGet("export-client-pdf")]
+        public async Task<IActionResult> ExportToPdfClient([FromQuery] ProductoList payload)
+        {
+            var result = await _serviceData.SPServices(payload, SPName, "product.list", "Product", HttpContext, TypeSP);
+
+            if (result == null)
+                return Unauthorized();
+
+            var json = result.ToString();
+
+            var wrapper = JsonSerializer.Deserialize<ProductListResultWrapper>(json, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
+
+            var productos = wrapper?.Result ?? new List<ProductoReport>();
+
+            string rutaBase = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "uploads", "products");
+            rutaBase = Path.GetFullPath(rutaBase);
+
+            var documento = new ReporteInventarioPdfCliente(productos, rutaBase);
             QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
             var pdfBytes = documento.GeneratePdf();
 
