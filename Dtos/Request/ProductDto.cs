@@ -30,6 +30,7 @@
         public int? color_id { get; set; }
         public int? size_id { get; set; }
         public int? status { get; set; }
+        public int? reporteCliente { get; set; }
     }
     public class ProductoReport
     {

@@ -22,7 +22,7 @@
     {
         public int product_id { get; set; }
         public int quantity { get; set; }
-        public int productStatus_id { get; set; }
+        public int? productStatus_id { get; set; }
 
         public decimal price { get; set; }
     }
