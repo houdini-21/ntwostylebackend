@@ -15,17 +15,20 @@ using System;
 public class ServiceData : IServiceData
 {
     private readonly IConfiguration _configuration;
-    private readonly SqlConnection _connection;
+    private readonly string _connectionString;
 
     public ServiceData(IConfiguration configuration)
     {
         _configuration = configuration;
-        _connection = new SqlConnection(_configuration.GetConnectionString("DefaultConnection"));
+        _connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING")
+            ?? _configuration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("No se encontró la cadena de conexión de base de datos.");
     }
     public async Task<dynamic> SPServices(dynamic payload, String sp)
     {
 
-        using (var command = new SqlCommand("SP_IniciarSesion", _connection)) // Siempre ejecuta SP_admin
+        using (var connection = new SqlConnection(_connectionString))
+        using (var command = new SqlCommand("SP_IniciarSesion", connection)) // Siempre ejecuta SP_admin
         {
             command.CommandType = CommandType.StoredProcedure;
 
@@ -33,7 +36,7 @@ public class ServiceData : IServiceData
             {
                 command.Parameters.AddWithValue("@data", JsonConvert.SerializeObject(payload));
             }
-            await _connection.OpenAsync();
+            await connection.OpenAsync();
 
             try
             {
@@ -47,7 +50,7 @@ public class ServiceData : IServiceData
             }
             finally
             {
-                await _connection.CloseAsync();
+                await connection.CloseAsync();
             }
         }
     }
@@ -58,7 +61,8 @@ public class ServiceData : IServiceData
         if (uid == null)
             return new { error = true, message = "Usuario no autenticado" };
 
-        using (var command = new SqlCommand("SP_admin", _connection)) // Siempre ejecuta SP_admin
+        using (var connection = new SqlConnection(_connectionString))
+        using (var command = new SqlCommand("SP_admin", connection)) // Siempre ejecuta SP_admin
         {
             command.CommandType = CommandType.StoredProcedure;
 
@@ -95,7 +99,7 @@ public class ServiceData : IServiceData
                 command.Parameters.AddWithValue("@TypeSP", typeSP);
             }
 
-            await _connection.OpenAsync();
+            await connection.OpenAsync();
 
             try
             {
@@ -109,7 +113,7 @@ public class ServiceData : IServiceData
             }
             finally
             {
-                await _connection.CloseAsync();
+                await connection.CloseAsync();
             }
         }
     }

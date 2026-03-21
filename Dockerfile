@@ -1,11 +1,11 @@
 # Imagen base para la ejecución
 FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS base
 WORKDIR /app
-EXPOSE 80
-EXPOSE 443
+EXPOSE 8080
 
 # Configuración de la cadena de conexión a la base de datos
 ENV DB_CONNECTION_STRING="Data Source=sqlserver,1433;Initial Catalog=NTwoStyleDB;User ID=sa;Password=YourStrong!Passw0rd;Encrypt=False;"
+ENV ASPNETCORE_URLS="http://0.0.0.0:8080"
 
 # Imagen para la compilación
 FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
@@ -24,12 +24,6 @@ RUN dotnet publish "./APIProcedimientos.csproj" -c $BUILD_CONFIGURATION -o /app/
 
 # Imagen final para producción
 FROM base AS final
-WORKDIR /app
-COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "APIProcedimientos.dll"]
-
-# Imagen final
-FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 
