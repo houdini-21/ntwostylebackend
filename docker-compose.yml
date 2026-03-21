@@ -7,6 +7,12 @@ services:
       ACCEPT_EULA: "Y"
     ports:
       - "1433:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "pidof sqlservr || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
     restart: always
     volumes:
       - sql_data:/var/opt/mssql
@@ -15,7 +21,8 @@ services:
     image: mcr.microsoft.com/mssql-tools:latest
     container_name: db-init
     depends_on:
-      - sqlserver
+      sqlserver:
+        condition: service_healthy
     volumes:
       - ./sql-init/NTwoStyleDB.sql:/NTwoStyleDB.sql:ro
     entrypoint: [
@@ -40,8 +47,10 @@ services:
       - ASPNETCORE_URLS=http://0.0.0.0:8080
       - DB_CONNECTION_STRING=Data Source=sqlserver,1433;Database=NTwoStyleDB;User ID=sa;Password=YourStrong!Passw0rd;Encrypt=False;
     depends_on:
-      - sqlserver
-      - db-init
+      sqlserver:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
 
 volumes:
   sql_data:
