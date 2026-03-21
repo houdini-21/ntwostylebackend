@@ -47,4 +47,11 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+app.MapGet("/ping-open", () => Results.Ok(new
+{
+    ok = true,
+    message = "API reachable",
+    utc = DateTime.UtcNow
+}));
+
 app.Run();
