@@ -91,6 +91,20 @@ namespace APIProcedimientos.Controllers.Admin
                 return Ok(result);
             }
         }
+        [Authorize]
+        [HttpPost("return")]
+        public async Task<IActionResult> Return([FromBody] SaleDto payload)
+        {
+            var result = await _serviceData.SPServices(payload, SPName, "sale.return", "", HttpContext, TypeSP);
 
+            if (result == null)
+            {
+                return Unauthorized();
+            }
+            else
+                return Ok(result);
+
+
+        }
     }
 }

@@ -4,6 +4,7 @@ using APIProcedimientos.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Formatters.Xml;
 using QuestPDF.Fluent;
 using System.Text.Json;
 
