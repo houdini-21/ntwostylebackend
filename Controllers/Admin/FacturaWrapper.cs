@@ -4,7 +4,9 @@ namespace APIProcedimientos.Controllers.Admin
 {
     public class FacturaWrapper
     {
-        public FacturaResult Result { get; set; }
+        public int Error {get;set;}
+        public string Message {get; set;}
+        public FacturaDto Result { get; set; }
     }
 
     public class FacturaResult
