@@ -9,5 +9,4 @@ namespace APIProcedimientos.Controllers.Admin
         public FacturaDto Result { get; set; }
     }
 
-    }
 }
