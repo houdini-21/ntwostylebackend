@@ -493,6 +493,15 @@
     "estado": false,
     "permiso": []
   },
+    {
+    "nombre": "Ventas",
+    "descripcion": "Devolucion de articulo",
+    "codigo": "sale.return",
+    "modulo": "sale",
+    "padre": "Inventario",
+    "estado": false,
+    "permiso": []
+  },
   {
     "nombre": "Precio por cantidad",
     "descripcion": "Listar precio por cantidad",
