@@ -4,6 +4,7 @@ using APIProcedimientos.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Formatters.Xml;
 using QuestPDF.Fluent;
 using System.Text.Json;
 
@@ -65,7 +66,8 @@ namespace APIProcedimientos.Controllers.Admin
 
             // Guardar la ruta relativa (para base de datos o PDF)
             payload.image_path = null;
-            payload.path = Path.Combine("uploads", "products", uniqueFileName);
+            string relativePath = Path.Combine("uploads", "products", uniqueFileName);
+            payload.path = relativePath.Replace("\\", "/");
 
             var result = await _serviceData.SPServices(payload, SPName, "product.create", "Product", HttpContext, TypeSP);
             if (result == null)
@@ -128,7 +130,8 @@ namespace APIProcedimientos.Controllers.Admin
 
                 // Actualizar ruta relativa
                 payload.image_path = null;
-                payload.path = Path.Combine("uploads", "products", uniqueFileName);
+                string relativePath = Path.Combine("uploads", "products", uniqueFileName);
+                payload.path = relativePath.Replace("\\", "/");
             }
 
             var result = await _serviceData.SPServices(payload, SPName, "product.edit", "Product", HttpContext, TypeSP);
