@@ -21,6 +21,7 @@
     {
         public int Product_Id { get; set; }
         public string ProductName { get; set; }
+        public string? sku { get; set; }
         public string ProductDescription { get; set; }
         public int ProductStatus_Id { get; set; }
         public string ProductStatus { get; set; }
