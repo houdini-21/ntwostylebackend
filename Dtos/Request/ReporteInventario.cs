@@ -15,6 +15,7 @@
         public DateTime MovementDate { get; set; }
         public decimal? TotalVenta { get; set; }
         public decimal TotalVentaGeneral { get; set; }
+        public string usuario { get; set; }
         public List<ProductItem> Products { get; set; }
     }
     public class ProductItem

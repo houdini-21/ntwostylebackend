@@ -153,6 +153,12 @@ public class InventoryReport : IDocument
                                     .Text($"{mov.MovementDate:dd/MM/yyyy  HH:mm}")
                                     .FontSize(9).FontColor(ColorTextoSuave);
 
+                                r.AutoItem().PaddingLeft(6)
+                                    .Background(ColorFondoClaro)
+                                    .Border(1).BorderColor(ColorBorde)
+                                    .PaddingHorizontal(6).PaddingVertical(3)
+                                    .Text($"👤 {mov.usuario ?? "Sin usuario"}")
+                                    .FontSize(9).FontColor(ColorPrimario);
                                 // Total venta
                                 if (mov.TotalVenta.HasValue)
                                 {
