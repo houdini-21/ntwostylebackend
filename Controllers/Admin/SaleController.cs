@@ -93,18 +93,19 @@ namespace APIProcedimientos.Controllers.Admin
         }
         [Authorize]
         [HttpPost("return")]
-        public async Task<IActionResult> Return([FromBody] SaleDto payload)
+        public async Task<IActionResult> SaleReturn([FromBody] SaleReturnDto payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "sale.return", "", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(
+                payload,
+                SPName,
+                "sale.return",
+                "CT_Sale",
+                HttpContext,
+                TypeSP
+            );
 
-            if (result == null)
-            {
-                return Unauthorized();
-            }
-            else
-                return Ok(result);
-
-
+            if (result == null) return Unauthorized();
+            return Ok(result);
         }
     }
 }

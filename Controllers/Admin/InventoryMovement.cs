@@ -29,7 +29,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] InventoryMovementDto payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "inventorymovement.create", "CT_InventoryMovement", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "inventorymovement.create", "", HttpContext, TypeSP);
             if (result == null)
                 return Unauthorized();
             else
@@ -39,7 +39,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpPost("update")]
         public async Task<IActionResult> Edit([FromBody] InventoryMovementUpdateDto payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "inventorymovement.edit", "CT_InventoryMovement", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "inventorymovement.edit", "", HttpContext, TypeSP);
             if (result == null)
                 return Unauthorized();
             else
@@ -49,7 +49,7 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpGet("list")]
         public async Task<IActionResult> GetAll([FromQuery] ListInventoryMovement payload)
         {
-            var result = await _serviceData.SPServices(payload, SPName, "inventorymovement.list", "CT_InventoryMovement", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "inventorymovement.list", "", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
@@ -67,7 +67,7 @@ namespace APIProcedimientos.Controllers.Admin
             var itemParse = new ItemId();
             itemParse.id = id;
 
-            var result = await _serviceData.SPServices(itemParse, SPName, "inventorymovement.get", "CT_InventoryMovement", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(itemParse, SPName, "inventorymovement.get", "", HttpContext, TypeSP);
             if (result == null)
             {
                 return Unauthorized();
@@ -82,25 +82,36 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpGet("export-inventario-pdf")]
         public async Task<IActionResult> ExportInventarioToPdf([FromQuery] ListInventoryMovement payload)
         {
-            // Ejecutar tu SP (ajusta los parámetros a tu servicio real)
-            var result = await _serviceData.SPServices(payload, SPName, "inventorymovement.list", "CT_InventoryMovement", HttpContext, TypeSP);
+            var result = await _serviceData.SPServices(payload, SPName, "inventorymovement.list", "", HttpContext, TypeSP);
 
             if (result == null)
                 return Unauthorized();
 
             var json = result.ToString();
 
-            // Deserializar al wrapper de inventario
-            var wrapper = JsonSerializer.Deserialize<InventoryResponse>(json, new JsonSerializerOptions
+            // Validar antes de deserializar
+            if (string.IsNullOrWhiteSpace(json))
+                return Ok(new { error = 1, message = "No hay registros para exportar." });
+
+            InventoryResponse wrapper;
+            try
             {
-                PropertyNameCaseInsensitive = true
-            });
+                wrapper = JsonSerializer.Deserialize<InventoryResponse>(json, new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+            }
+            catch (JsonException)
+            {
+                return BadRequest(new { error = 1, message = "Error al procesar la respuesta del servidor." });
+            }
 
-            var movimientos = wrapper?.Result;
+            // Validar que haya movimientos
+            if (wrapper?.Result == null || !wrapper.Result.Any())
+                return Ok(new { error = 1, message = "No hay registros para el filtro seleccionado." });
 
-            // Instanciar tu documento QuestPDF
-            var documento = new InventoryReport(wrapper);
             QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+            var documento = new InventoryReport(wrapper);
             var pdfBytes = documento.GeneratePdf();
 
             return File(pdfBytes, "application/pdf", "reporte_inventario.pdf");
@@ -110,7 +121,6 @@ namespace APIProcedimientos.Controllers.Admin
         [HttpGet("export-averia-pdf")]
         public async Task<IActionResult> ExportAveriaToPdf([FromQuery] ListAdjustmentPayload payload)
         {
-            payload.Reporte = 1;
 
             // 👇 Usa SPNameAdjustment, no SPName
             var result = await _serviceData.SPServices(payload, SPNameAdjustment, "adjustment.list", null, HttpContext, TypeSP);
@@ -142,6 +152,53 @@ namespace APIProcedimientos.Controllers.Admin
             var pdfBytes = documento.GeneratePdf();
 
             return File(pdfBytes, "application/pdf", "reporte_averias.pdf");
+        }
+        [Authorize]
+        [HttpGet("listAdjustments")]
+        public async Task<IActionResult> GetAll([FromQuery] ListInventoryAdjustmentDto payload)
+        {
+            var result = await _serviceData.SPServices(payload, SPNameAdjustment, "adjustment.list", "", HttpContext, TypeSP);
+            if (result == null)
+            {
+                return Unauthorized();
+            }
+            else
+            {
+                return Ok(result);
+            }
+        }
+
+        [Authorize]
+        [HttpPost("adjustment")]
+        public async Task<IActionResult> CreateAdjustment([FromBody] InventoryAdjustmentDto payload)
+        {
+            var result = await _serviceData.SPServices(
+                payload,
+                SPNameAdjustment,
+                "adjustment.create",
+                "",
+                HttpContext,
+                TypeSP
+            );
+            if (result == null) return Unauthorized();
+            return Ok(result);
+        }
+        [Authorize]
+        [HttpGet("adjustment/{id}")]
+        public async Task<IActionResult> GetAdjustment(int id)
+        {
+            var itemParse = new GetInventoryAdjustmentDto { adjustmentId = id };
+
+            var result = await _serviceData.SPServices(
+                itemParse,
+                SPNameAdjustment,
+                "adjustment.get",
+                "",
+                HttpContext,
+                TypeSP
+            );
+            if (result == null) return Unauthorized();
+            return Ok(result);
         }
 
     }
