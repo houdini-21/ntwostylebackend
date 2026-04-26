@@ -316,6 +316,15 @@
   },
   {
     "nombre": "Movimiento de inventario",
+    "descripcion": "Listar ajuste de inventario por id",
+    "codigo": "adjustment.get",
+    "modulo": "inventorymovement",
+    "padre": "Inventario",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Movimiento de inventario",
     "descripcion": "Crear ajuste de inventario",
     "codigo": "adjustment.create",
     "modulo": "inventorymovement",
