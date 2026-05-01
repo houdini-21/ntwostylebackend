@@ -13,10 +13,12 @@
 
     public class ItemFacturaDto
     {
-        public string DescripcionProducto { get; set; }
+        public string? DescripcionProducto { get; set; }
+        public string? Sku { get; set; }
+
         public int Cantidad { get; set; }
-        public decimal Precio{ get; set; }
-        public decimal TotalProducto{ get; set; }
+        public decimal Precio { get; set; }
+        public decimal TotalProducto { get; set; }
     }
 
     public class FacturaList

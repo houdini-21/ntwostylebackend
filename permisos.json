@@ -24,9 +24,7 @@
     "modulo": "rol",
     "padre": "Administración",
     "estado": false,
-    "permiso": [
-      "rol.get"
-    ]
+    "permiso": ["rol.get"]
   },
   {
     "nombre": "Rol",
@@ -62,9 +60,7 @@
     "modulo": "marca",
     "padre": "Administración",
     "estado": false,
-    "permiso": [
-      "brand.get"
-    ]
+    "permiso": ["brand.get"]
   },
   {
     "nombre": "Marca",
@@ -100,9 +96,7 @@
     "modulo": "marca",
     "padre": "Administración",
     "estado": false,
-    "permiso": [
-      "brand.get"
-    ]
+    "permiso": ["brand.get"]
   },
   {
     "nombre": "Tipo cliente",
@@ -138,9 +132,7 @@
     "modulo": "size",
     "padre": "Administración",
     "estado": false,
-    "permiso": [
-      "size.get"
-    ]
+    "permiso": ["size.get"]
   },
   {
     "nombre": "Talla",
@@ -176,9 +168,7 @@
     "modulo": "productStatus",
     "padre": "Administración",
     "estado": false,
-    "permiso": [
-      "productStatus.get"
-    ]
+    "permiso": ["productStatus.get"]
   },
   {
     "nombre": "Estado producto",
@@ -214,9 +204,7 @@
     "modulo": "productType",
     "padre": "Administración",
     "estado": false,
-    "permiso": [
-      "productType.get"
-    ]
+    "permiso": ["productType.get"]
   },
   {
     "nombre": "Tipo producto",
@@ -252,9 +240,7 @@
     "modulo": "productMaterial",
     "padre": "Administración",
     "estado": false,
-    "permiso": [
-      "productMaterial.get"
-    ]
+    "permiso": ["productMaterial.get"]
   },
   {
     "nombre": "Tipo producto",
@@ -290,9 +276,7 @@
     "modulo": "user",
     "padre": "Administración",
     "estado": false,
-    "permiso": [
-      "user.get"
-    ]
+    "permiso": ["user.get"]
   },
   {
     "nombre": "Usuario",
@@ -323,14 +307,39 @@
   },
   {
     "nombre": "Movimiento de inventario",
+    "descripcion": "Listar ajuste de inventario",
+    "codigo": "adjustment.list",
+    "modulo": "inventorymovement",
+    "padre": "Inventario",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Movimiento de inventario",
+    "descripcion": "Listar ajuste de inventario por id",
+    "codigo": "adjustment.get",
+    "modulo": "inventorymovement",
+    "padre": "Inventario",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Movimiento de inventario",
+    "descripcion": "Crear ajuste de inventario",
+    "codigo": "adjustment.create",
+    "modulo": "inventorymovement",
+    "padre": "Inventario",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Movimiento de inventario",
     "descripcion": "Editar movimientos de inventario",
     "codigo": "inventorymovement.edit",
     "modulo": "inventorymovement",
     "padre": "Inventario",
     "estado": false,
-    "permiso": [
-      "inventorymovement.get"
-    ]
+    "permiso": ["inventorymovement.get"]
   },
   {
     "nombre": "Colores",
@@ -357,9 +366,7 @@
     "modulo": "color",
     "padre": "Administracion",
     "estado": false,
-    "permiso": [
-      "color.get"
-    ]
+    "permiso": ["color.get"]
   },
   {
     "nombre": "Colores",
@@ -395,9 +402,7 @@
     "modulo": "inventario",
     "padre": "Administracion",
     "estado": false,
-    "permiso": [
-      "product.get"
-    ]
+    "permiso": ["product.get"]
   },
   {
     "nombre": "Producto",
@@ -442,9 +447,7 @@
     "modulo": "client",
     "padre": "Administracion",
     "estado": false,
-    "permiso": [
-      "Client.get"
-    ]
+    "permiso": ["Client.get"]
   },
   {
     "nombre": "Cliente",
@@ -480,14 +483,21 @@
     "modulo": "sale",
     "padre": "Inventario",
     "estado": false,
-    "permiso": [
-      "sale.get"
-    ]
+    "permiso": ["sale.get"]
   },
   {
     "nombre": "Ventas",
     "descripcion": "Eliminar venta",
     "codigo": "sale.delete",
+    "modulo": "sale",
+    "padre": "Inventario",
+    "estado": false,
+    "permiso": []
+  },
+  {
+    "nombre": "Ventas",
+    "descripcion": "Devolucion de articulo",
+    "codigo": "sale.return",
     "modulo": "sale",
     "padre": "Inventario",
     "estado": false,
@@ -518,9 +528,7 @@
     "modulo": "sale",
     "padre": "Administración",
     "estado": false,
-    "permiso": [
-      "pricingTiers.get"
-    ]
+    "permiso": ["pricingTiers.get"]
   },
   {
     "nombre": "Precio por cantidad",

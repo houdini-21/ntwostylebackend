@@ -30,14 +30,14 @@ services:
         "-c",
         "i=0; \
         until /opt/mssql-tools/bin/sqlcmd -S sqlserver,1433 -U sa -P 'YourStrong!Passw0rd' -Q 'SELECT 1' >/dev/null 2>&1; do \
-          i=$$((i+1)); echo \"Esperando SQL Server... ($$i)\"; sleep 3; \
+        i=$$((i+1)); echo \"Esperando SQL Server... ($$i)\"; sleep 3; \
         done; \
         /opt/mssql-tools/bin/sqlcmd -S sqlserver,1433 -U sa -P 'YourStrong!Passw0rd' -d master -Q \"IF DB_ID('NTwoStyleDB') IS NULL CREATE DATABASE NTwoStyleDB;\"; \
         j=0; \
         until /opt/mssql-tools/bin/sqlcmd -S sqlserver,1433 -U sa -P 'YourStrong!Passw0rd' -d master -h -1 -W -Q \"SET NOCOUNT ON; SELECT state_desc FROM sys.databases WHERE name='NTwoStyleDB';\" | grep -q ONLINE; do \
-          j=$$((j+1)); echo \"Esperando NTwoStyleDB ONLINE... ($$j)\"; sleep 2; \
+        j=$$((j+1)); echo \"Esperando NTwoStyleDB ONLINE... ($$j)\"; sleep 2; \
         done; \
-        /opt/mssql-tools/bin/sqlcmd -S sqlserver,1433 -U sa -P 'YourStrong!Passw0rd' -d NTwoStyleDB -i /NTwoStyleDB.sql"
+        /opt/mssql-tools/bin/sqlcmd -S sqlserver,1433 -U sa -P 'YourStrong!Passw0rd' -d NTwoStyleDB -i /NTwoStyleDB.sql",
       ]
 
   api:
@@ -55,7 +55,8 @@ services:
         condition: service_healthy
       db-init:
         condition: service_completed_successfully
+    volumes:
+      - ./uploads:/app/uploads
 
 volumes:
   sql_data:
-
