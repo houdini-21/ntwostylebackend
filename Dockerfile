@@ -1,5 +1,5 @@
 # Imagen base para la ejecución
-FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 WORKDIR /app
 EXPOSE 8080
 
@@ -8,7 +8,7 @@ ENV DB_CONNECTION_STRING="Data Source=sqlserver,1433;Initial Catalog=NTwoStyleDB
 ENV ASPNETCORE_URLS="http://0.0.0.0:8080"
 
 # Imagen para la compilación
-FROM mcr.microsoft.com/dotnet/sdk:7.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["APIProcedimientos.csproj", "."]
