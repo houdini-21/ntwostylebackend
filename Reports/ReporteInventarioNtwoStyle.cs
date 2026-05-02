@@ -157,7 +157,7 @@ public class InventoryReport : IDocument
                                     .Background(ColorFondoClaro)
                                     .Border(1).BorderColor(ColorBorde)
                                     .PaddingHorizontal(6).PaddingVertical(3)
-                                    .Text($"👤 {mov.usuario ?? "Sin usuario"}")
+                                    .Text($"{mov.usuario ?? "Sin usuario"}")
                                     .FontSize(9).FontColor(ColorPrimario);
                                 // Total venta
                                 if (mov.TotalVenta.HasValue)
