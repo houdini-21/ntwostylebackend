@@ -40,7 +40,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseCors("CorsPolicy");
-var uploadsPath = Path.Combine(app.Environment.ContentRootPath, "uploads");
+var uploadsPath = Path.Combine(Directory.GetCurrentDirectory(), "uploads");
 
 app.UseStaticFiles(new StaticFileOptions
 {
