@@ -1,4 +1,4 @@
-﻿using APIProcedimientos.Dtos.Request;
+using APIProcedimientos.Dtos.Request;
 using APIProcedimientos.Reports;
 using APIProcedimientos.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -46,8 +46,7 @@ namespace APIProcedimientos.Controllers.Admin
             }
 
             // Definir la carpeta de uploads (fuera de bin)
-            string path = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "uploads", "products");
-            path = Path.GetFullPath(path);
+            string path = Path.Combine(Directory.GetCurrentDirectory(), "uploads", "products");
 
             if (!Directory.Exists(path))
             {
@@ -97,8 +96,7 @@ namespace APIProcedimientos.Controllers.Admin
             }
 
             // Definir ruta de uploads fuera del bin
-            string path = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "uploads", "products");
-            path = Path.GetFullPath(path);
+            string path = Path.Combine(Directory.GetCurrentDirectory(), "uploads", "products");
 
             if (!Directory.Exists(path))
             {
@@ -111,8 +109,7 @@ namespace APIProcedimientos.Controllers.Admin
                 // Eliminar imagen anterior si existe
                 if (!string.IsNullOrEmpty(payload.path))
                 {
-                    string oldImagePath = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", payload.path);
-                    oldImagePath = Path.GetFullPath(oldImagePath);
+                    string oldImagePath = Path.Combine(Directory.GetCurrentDirectory(), payload.path);
 
                     if (System.IO.File.Exists(oldImagePath))
                     {
@@ -210,8 +207,7 @@ namespace APIProcedimientos.Controllers.Admin
 
             var productos = wrapper?.Result ?? new List<ProductoReport>();
 
-            string rutaBase = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "uploads", "products");
-            rutaBase = Path.GetFullPath(rutaBase);
+            string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "uploads", "products");
 
             var documento = new ReporteInventarioPdf(productos, rutaBase);
             QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
@@ -238,8 +234,7 @@ namespace APIProcedimientos.Controllers.Admin
 
             var productos = wrapper?.Result ?? new List<ProductoReport>();
 
-            string rutaBase = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "uploads", "products");
-            rutaBase = Path.GetFullPath(rutaBase);
+            string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "uploads", "products");
 
             var documento = new ReporteInventarioPdfCliente(productos, rutaBase);
             QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
