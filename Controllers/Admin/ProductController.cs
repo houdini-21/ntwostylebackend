@@ -55,7 +55,8 @@ namespace APIProcedimientos.Controllers.Admin
             }
 
             // Crear un nombre único
-            string uniqueFileName = $"{Guid.NewGuid()}_{payload.image_path.FileName}";
+            string safeFileName = payload.image_path.FileName.Replace(" ", "-");
+            string uniqueFileName = $"{Guid.NewGuid()}_{safeFileName}";
             string filePath = Path.Combine(path, uniqueFileName);
 
             // Guardar archivo
@@ -120,7 +121,8 @@ namespace APIProcedimientos.Controllers.Admin
                 }
 
                 // Guardar nueva imagen
-                string uniqueFileName = $"{Guid.NewGuid()}_{payload.image_path.FileName}";
+                string safeFileName = payload.image_path.FileName.Replace(" ", "-");
+                string uniqueFileName = $"{Guid.NewGuid()}_{safeFileName}";
                 string filePath = Path.Combine(path, uniqueFileName);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
