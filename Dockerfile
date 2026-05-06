@@ -7,6 +7,11 @@ EXPOSE 8080
 ENV DB_CONNECTION_STRING="Data Source=sqlserver,1433;Initial Catalog=NTwoStyleDB;User ID=sa;Password=YourStrong!Passw0rd;Encrypt=False;"
 ENV ASPNETCORE_URLS="http://0.0.0.0:8080"
 
+# Optimización de memoria para entornos con recursos limitados
+ENV DOTNET_RUNNING_IN_CONTAINER=true
+ENV DOTNET_gcServer=0
+ENV DOTNET_GCHeapHardLimitPercent=20
+
 # Imagen para la compilación
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
