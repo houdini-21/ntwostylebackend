@@ -4,7 +4,7 @@ using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using System.Globalization;
 
-public class ReporteInventarioPdfCliente : IDocument
+public class ReporteInventarioPdfCliente : IDocument, IDisposable
 {
     private readonly List<ProductoReport> _productos;
     private readonly string _baseRutaImagen;
@@ -24,7 +24,7 @@ public class ReporteInventarioPdfCliente : IDocument
     }
 
     public DocumentMetadata GetMetadata() => DocumentMetadata.Default;
-
+    public void Dispose() { }
     public void Compose(IDocumentContainer container)
     {
         container.Page(page =>
@@ -101,7 +101,7 @@ public class ReporteInventarioPdfCliente : IDocument
                                 {
                                     imgCol.Item()
                                         .Width(90).Height(90)
-                                        .Image(Image.FromFile(rutaCompleta))
+                                        .Image(rutaCompleta)
                                         .FitArea();
                                 }
                                 else
