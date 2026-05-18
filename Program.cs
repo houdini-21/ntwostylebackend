@@ -4,29 +4,31 @@ using APIProcedimientos.Migration.ModelsMigration;
 using APIProcedimientos.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
+using QuestPDF.Infrastructure; // ← agregar este using
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddControllers();
+
 string connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING") ??
     builder.Configuration.GetConnectionString("DefaultConnection");
-// Registrar el ApplicationDbContext con la cadena de conexi�n
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 
 builder.Services.AddJwt(builder.Configuration);
 builder.Services.ConfigureCors();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-// Program.cs
 builder.Services.AddScoped<IServiceData, ServiceData>();
+
+// ✅ Licencia QuestPDF — una sola vez al iniciar la app
+QuestPDF.Settings.License = LicenseType.Community;
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -34,17 +36,15 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
 app.UseCors("CorsPolicy");
-var uploadsPath = Path.Combine(Directory.GetCurrentDirectory(), "uploads");
 
+var uploadsPath = Path.Combine(Directory.GetCurrentDirectory(), "uploads");
 app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(uploadsPath),
     RequestPath = "/uploads"
 });
+
 app.UseAuthorization();
-
 app.MapControllers();
-
 app.Run();

@@ -210,12 +210,21 @@ namespace APIProcedimientos.Controllers.Admin
 
             var productos = wrapper?.Result ?? new List<ProductoReport>();
 
-            string rutaBase = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "uploads", "products");
+            // ✅ Ruta más limpia en Docker
+            string rutaBase = Path.Combine(AppContext.BaseDirectory, "uploads", "products");
             rutaBase = Path.GetFullPath(rutaBase);
 
-            var documento = new ReporteInventarioPdf(productos, rutaBase);
-            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
-            var pdfBytes = documento.GeneratePdf();
+            byte[] pdfBytes;
+            // ✅ using para liberar el documento de memoria al terminar
+            using (var documento = new ReporteInventarioPdf(productos, rutaBase))
+            {
+                pdfBytes = documento.GeneratePdf();
+            }
+
+            //return File(pdfBytes, "application/pdf", "reporte_inventario.pdf");
+            //var documento = new ReporteInventarioPdf(productos, rutaBase);
+            //QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+            //var pdfBytes = documento.GeneratePdf();
 
             return File(pdfBytes, "application/pdf", "reporte_inventario.pdf");
         }
@@ -225,12 +234,10 @@ namespace APIProcedimientos.Controllers.Admin
         public async Task<IActionResult> ExportToPdfClient([FromQuery] ProductoList payload)
         {
             var result = await _serviceData.SPServices(payload, SPName, "product.list", "Product", HttpContext, TypeSP);
-
             if (result == null)
                 return Unauthorized();
 
             var json = result.ToString();
-
             var wrapper = JsonSerializer.Deserialize<ProductListResultWrapper>(json, new JsonSerializerOptions
             {
                 PropertyNameCaseInsensitive = true
@@ -238,12 +245,16 @@ namespace APIProcedimientos.Controllers.Admin
 
             var productos = wrapper?.Result ?? new List<ProductoReport>();
 
-            string rutaBase = Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "uploads", "products");
+            // ✅ Ruta más limpia en Docker
+            string rutaBase = Path.Combine(AppContext.BaseDirectory, "uploads", "products");
             rutaBase = Path.GetFullPath(rutaBase);
 
-            var documento = new ReporteInventarioPdfCliente(productos, rutaBase);
-            QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
-            var pdfBytes = documento.GeneratePdf();
+            byte[] pdfBytes;
+            // ✅ using para liberar el documento de memoria al terminar
+            using (var documento = new ReporteInventarioPdfCliente(productos, rutaBase))
+            {
+                pdfBytes = documento.GeneratePdf();
+            }
 
             return File(pdfBytes, "application/pdf", "reporte_inventario.pdf");
         }
