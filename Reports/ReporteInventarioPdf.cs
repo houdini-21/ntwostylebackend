@@ -1,4 +1,5 @@
 ﻿using APIProcedimientos.Dtos.Request;
+using APIProcedimientos.Reports;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
@@ -128,11 +129,12 @@ public class ReporteInventarioPdf : IDocument, IDisposable
 
                             row.ConstantItem(100).Column(imgCol =>
                             {
-                                if (File.Exists(rutaCompleta))
+                                var imgBytes = PdfImageHelper.LoadResized(rutaCompleta);
+                                if (imgBytes != null)
                                 {
                                     imgCol.Item()
                                         .Width(90).Height(90)
-                                        .Image(rutaCompleta)
+                                        .Image(imgBytes)
                                         .FitArea();
                                 }
                                 else
