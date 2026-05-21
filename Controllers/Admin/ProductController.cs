@@ -211,19 +211,12 @@ namespace APIProcedimientos.Controllers.Admin
             string rutaBase = Path.Combine(AppContext.BaseDirectory, "uploads", "products");
             rutaBase = Path.GetFullPath(rutaBase);
 
-            byte[] pdfBytes;
-            // ✅ using para liberar el documento de memoria al terminar
-            using (var documento = new ReporteInventarioPdf(productos, rutaBase))
-            {
-                pdfBytes = documento.GeneratePdf();
-            }
+            var ms = new MemoryStream();
+            using var documento = new ReporteInventarioPdf(productos, rutaBase);
+            documento.GeneratePdf(ms);
+            ms.Position = 0;
 
-            //return File(pdfBytes, "application/pdf", "reporte_inventario.pdf");
-            //var documento = new ReporteInventarioPdf(productos, rutaBase);
-            //QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
-            //var pdfBytes = documento.GeneratePdf();
-
-            return File(pdfBytes, "application/pdf", "reporte_inventario.pdf");
+            return File(ms, "application/pdf", "reporte_inventario.pdf");
         }
 
         [Authorize]
@@ -246,14 +239,12 @@ namespace APIProcedimientos.Controllers.Admin
             string rutaBase = Path.Combine(AppContext.BaseDirectory, "uploads", "products");
             rutaBase = Path.GetFullPath(rutaBase);
 
-            byte[] pdfBytes;
-            // ✅ using para liberar el documento de memoria al terminar
-            using (var documento = new ReporteInventarioPdfCliente(productos, rutaBase))
-            {
-                pdfBytes = documento.GeneratePdf();
-            }
+            var ms = new MemoryStream();
+            using var documento = new ReporteInventarioPdfCliente(productos, rutaBase);
+            documento.GeneratePdf(ms);
+            ms.Position = 0;
 
-            return File(pdfBytes, "application/pdf", "reporte_inventario.pdf");
+            return File(ms, "application/pdf", "reporte_inventario.pdf");
         }
 
         [Authorize]
